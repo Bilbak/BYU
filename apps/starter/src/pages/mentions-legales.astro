@@ -1,0 +1,41 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { site } from '@config/site';
+---
+
+<BaseLayout title="Mentions légales" noindex={true}>
+  <section class="container-content py-16">
+    <h1 class="text-4xl font-bold">Mentions légales</h1>
+    <div class="prose mt-6 max-w-2xl space-y-6 text-muted">
+      <div>
+        <h2 class="text-xl font-semibold text-foreground">Éditeur du site</h2>
+        <p>
+          {site.name}<br />
+          {site.contact.address.street}, {site.contact.address.postalCode}
+          {site.contact.address.city}<br />
+          E-mail : {site.contact.email}<br />
+          Téléphone : {site.contact.phone}
+        </p>
+        <p>[Forme juridique, capital social, SIRET, RCS, n° TVA intracommunautaire à compléter.]</p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-semibold text-foreground">Directeur de la publication</h2>
+        <p>[Nom du responsable de la publication.]</p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-semibold text-foreground">Hébergement</h2>
+        <p>[Nom, adresse et téléphone de l’hébergeur à compléter.]</p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-semibold text-foreground">Propriété intellectuelle</h2>
+        <p>
+          L’ensemble des contenus de ce site est protégé. Toute reproduction sans autorisation est
+          interdite.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
