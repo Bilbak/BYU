@@ -1,0 +1,46 @@
+---
+import { site, localBusinessJsonLd } from '@config/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Chemin ou URL de l'image Open Graph (ex. /og-image.jpg). */
+  image?: string;
+  /** Empêche l'indexation de la page (ex. remerciement formulaire). */
+  noindex?: boolean;
+}
+
+const { title, description, image = '/og-image.svg', noindex = false } = Astro.props;
+
+const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.tagline}`;
+const pageDescription = description ?? site.description;
+
+// URLs absolues (requises par Open Graph).
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const ogImage = new URL(image, site.url).href;
+
+const jsonLd = localBusinessJsonLd();
+---
+
+<title>{pageTitle}</title>
+<meta name="description" content={pageDescription} />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:title" content={pageTitle} />
+<meta property="og:description" content={pageDescription} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:locale" content="fr_FR" />
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={pageTitle} />
+<meta name="twitter:description" content={pageDescription} />
+<meta name="twitter:image" content={ogImage} />
+
+<!-- Données structurées LocalBusiness -->
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
