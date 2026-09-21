@@ -1,0 +1,72 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { site } from '@config/site';
+
+// Contenu de démonstration — à remplacer par le contenu du client.
+const services = [
+  { title: 'Service 1', description: 'Décrivez ici votre premier service ou domaine d’expertise.' },
+  {
+    title: 'Service 2',
+    description: 'Décrivez ici votre deuxième service ou domaine d’expertise.',
+  },
+  {
+    title: 'Service 3',
+    description: 'Décrivez ici votre troisième service ou domaine d’expertise.',
+  },
+];
+---
+
+<BaseLayout>
+  <!-- Hero -->
+  <section class="bg-surface">
+    <div class="container-content flex flex-col items-start gap-6 py-20 md:py-28">
+      <h1 class="max-w-3xl text-4xl font-bold sm:text-5xl">
+        {site.name} — {site.tagline}
+      </h1>
+      <p class="max-w-2xl text-lg text-muted">{site.description}</p>
+      <div class="flex flex-wrap gap-3">
+        <a
+          href="/contact"
+          class="rounded bg-primary px-6 py-3 font-medium text-primary-contrast no-underline hover:opacity-90"
+        >
+          Nous contacter
+        </a>
+        <a
+          href="/services"
+          class="rounded border border-border bg-background px-6 py-3 font-medium text-foreground no-underline hover:bg-surface"
+        >
+          Nos services
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Aperçu services -->
+  <section class="container-content py-16">
+    <h2 class="text-3xl font-bold">Ce que nous faisons</h2>
+    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        services.map((s) => (
+          <article class="rounded-lg border border-border bg-surface p-6">
+            <h3 class="text-xl font-semibold">{s.title}</h3>
+            <p class="mt-2 text-muted">{s.description}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Appel à l'action -->
+  <section class="bg-primary">
+    <div class="container-content flex flex-col items-center gap-4 py-16 text-center">
+      <h2 class="text-3xl font-bold text-primary-contrast">Un projet en tête ?</h2>
+      <p class="max-w-xl text-primary-contrast/90">Parlons-en. Nous vous répondons rapidement.</p>
+      <a
+        href="/contact"
+        class="rounded bg-background px-6 py-3 font-medium text-foreground no-underline hover:opacity-90"
+      >
+        Demander un devis
+      </a>
+    </div>
+  </section>
+</BaseLayout>

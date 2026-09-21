@@ -1,0 +1,47 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { site } from '@config/site';
+---
+
+<BaseLayout title="Politique de confidentialité" noindex={true}>
+  <section class="container-content py-16">
+    <h1 class="text-4xl font-bold">Politique de confidentialité</h1>
+    <div class="mt-6 max-w-2xl space-y-6 text-muted">
+      <p>
+        {site.name} accorde une grande importance à la protection de vos données personnelles, conformément
+        au Règlement général sur la protection des données (RGPD).
+      </p>
+
+      <div>
+        <h2 class="text-xl font-semibold text-foreground">Données collectées</h2>
+        <p>
+          Les données transmises via le formulaire de contact (nom, e-mail, message) sont utilisées
+          uniquement pour répondre à votre demande. Aucune donnée n’est cédée à des tiers.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-semibold text-foreground">Mesure d’audience</h2>
+        <p>
+          Nous utilisons une mesure d’audience respectueuse de la vie privée, sans cookie, activée
+          uniquement après votre consentement. Vous pouvez refuser à tout moment via le bandeau.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-semibold text-foreground">Vos droits</h2>
+        <p>
+          Vous disposez d’un droit d’accès, de rectification et de suppression de vos données. Pour
+          l’exercer, écrivez à <a href={`mailto:${site.contact.email}`} class="underline"
+            >{site.contact.email}</a
+          >.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-semibold text-foreground">Conservation</h2>
+        <p>[Durée de conservation des données à compléter selon la finalité.]</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

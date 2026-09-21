@@ -1,0 +1,23 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { site } from '@config/site';
+---
+
+<BaseLayout
+  title="À propos"
+  description={`Découvrez ${site.name} : notre histoire et nos valeurs.`}
+>
+  <section class="container-content py-16">
+    <h1 class="text-4xl font-bold">À propos</h1>
+    <div class="mt-6 max-w-2xl space-y-4 text-lg text-muted">
+      <p>
+        Présentez ici l’histoire de l’entreprise, sa mission et ce qui la distingue. Ce texte est
+        géré depuis le contenu du site et n’affecte pas le design.
+      </p>
+      <p>
+        Ajoutez vos valeurs, votre équipe ou vos chiffres clés. Les blocs dédiés (équipe,
+        témoignages…) seront disponibles dans la bibliothèque de composants.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

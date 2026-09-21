@@ -1,0 +1,118 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { site } from '@config/site';
+
+// Endpoint du service de formulaire managé (ex. Formspree). Voir .env.example.
+const endpoint = import.meta.env.PUBLIC_CONTACT_FORM_ENDPOINT ?? '';
+const configured = Boolean(endpoint) && endpoint !== 'your-form-endpoint-here';
+---
+
+<BaseLayout
+  title="Contact"
+  description={`Contactez ${site.name} : formulaire, e-mail et téléphone.`}
+>
+  <section class="container-content py-16">
+    <h1 class="text-4xl font-bold">Contact</h1>
+    <p class="mt-4 max-w-2xl text-lg text-muted">
+      Une question, un projet ? Écrivez-nous, nous répondons rapidement.
+    </p>
+
+    <div class="mt-10 grid gap-10 lg:grid-cols-2">
+      <!-- Coordonnées -->
+      <div class="space-y-3 text-muted">
+        <p>
+          <span class="font-semibold text-foreground">E-mail :</span>
+          <a href={`mailto:${site.contact.email}`} class="hover:text-primary"
+            >{site.contact.email}</a
+          >
+        </p>
+        <p>
+          <span class="font-semibold text-foreground">Téléphone :</span>
+          <a href={`tel:${site.contact.phone.replace(/\s/g, '')}`} class="hover:text-primary">
+            {site.contact.phone}
+          </a>
+        </p>
+        <p>
+          <span class="font-semibold text-foreground">Adresse :</span>
+          {site.contact.address.street}, {site.contact.address.postalCode}
+          {site.contact.address.city}
+        </p>
+      </div>
+
+      <!-- Formulaire -->
+      <form
+        method="POST"
+        action={configured ? endpoint : undefined}
+        class="space-y-4"
+        aria-describedby={configured ? undefined : 'form-warning'}
+      >
+        {
+          !configured && (
+            <p id="form-warning" class="rounded border border-accent bg-accent/10 p-3 text-sm">
+              ⚠️ Formulaire non configuré : renseignez <code>PUBLIC_CONTACT_FORM_ENDPOINT</code>{' '}
+              dans le fichier <code>.env</code>.
+            </p>
+          )
+        }
+
+        <div>
+          <label for="name" class="block text-sm font-medium text-foreground">Nom</label>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            required
+            autocomplete="name"
+            class="mt-1 w-full rounded border border-border bg-background px-3 py-2"
+          />
+        </div>
+
+        <div>
+          <label for="email" class="block text-sm font-medium text-foreground">E-mail</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            required
+            autocomplete="email"
+            class="mt-1 w-full rounded border border-border bg-background px-3 py-2"
+          />
+        </div>
+
+        <div>
+          <label for="message" class="block text-sm font-medium text-foreground">Message</label>
+          <textarea
+            id="message"
+            name="message"
+            rows="5"
+            required
+            class="mt-1 w-full rounded border border-border bg-background px-3 py-2"></textarea>
+        </div>
+
+        <!-- Honeypot anti-spam : invisible pour les humains, rempli par les bots. -->
+        <div class="absolute left-[-9999px]" aria-hidden="true">
+          <label for="company">Ne pas remplir ce champ</label>
+          <input id="company" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div>
+          <label class="flex items-start gap-2 text-sm text-muted">
+            <input type="checkbox" name="consent" required class="mt-1" />
+            <span>
+              J’accepte que mes données soient utilisées pour être recontacté(e), conformément à la
+              <a href="/confidentialite" class="underline">politique de confidentialité</a>.
+            </span>
+          </label>
+        </div>
+
+        <button
+          type="submit"
+          disabled={!configured}
+          class="rounded bg-primary px-6 py-3 font-medium text-primary-contrast hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          Envoyer
+        </button>
+      </form>
+    </div>
+  </section>
+</BaseLayout>
