@@ -1,0 +1,19 @@
+# Configuration gitleaks — scan de secrets en CI.
+# On étend la config par défaut de gitleaks et on ajoute quelques garde-fous.
+title = "BYU gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Chemins et fichiers d'exemple qui ne contiennent jamais de vrais secrets."
+paths = [
+  '''\.env\.example$''',
+  '''(^|/)pnpm-lock\.yaml$''',
+  '''(^|/)docs/''',
+]
+# Valeurs factices utilisées dans la doc / les exemples.
+regexes = [
+  '''EXAMPLE_[A-Z0-9_]+''',
+  '''your-[a-z-]+-here''',
+]
