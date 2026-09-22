@@ -1,0 +1,507 @@
+---
+// Site vitrine de l'agence BYU — « Ateliers numériques pour commerçants ».
+// Identité propre (temple grec, scrollytelling en actes). Les styles et le moteur
+// de scroll sont servis verbatim depuis public/site/ (pas de bundling Astro afin de
+// préserver la structure DOM exacte dont dépend le moteur cinématique).
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>BYU — Ateliers numériques pour commerçants</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="BYU — atelier de développement pour commerçants et artisans : site vitrine, boutique en ligne et outils métier. Devis ferme, date de livraison contractuelle."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/site/styles.css" />
+  </head>
+  <body>
+    <div class="grain"></div>
+
+    <nav class="nav">
+      <div class="nav-mark">BYU</div>
+      <div class="nav-links">
+        <a href="#act2">Services</a>
+        <a href="#act3">Méthode</a>
+        <a href="#act4">Réalisations</a>
+        <a href="#act5" class="nav-cta">Consulter l'oracle</a>
+      </div>
+    </nav>
+
+    <!-- ════ ACTE 0 · LE TEMPLE ════════════════════════ -->
+    <section id="hero-wrap" class="pin-wrap">
+      <div id="hero" class="pin marble-bg">
+        <div class="architrave"></div>
+        <div class="pillar pil-l"><span class="pcap"></span><span class="pbase"></span></div>
+        <div class="pillar pil-r"><span class="pcap"></span><span class="pbase"></span></div>
+        <div class="title">
+          <div class="eyebrow">Atelier de développement · depuis 2026</div>
+          <h1 class="h-hero">Techné</h1>
+          <p class="hero-sub">De la chute naît l'ouvrage.</p>
+        </div>
+        <div class="artwork">
+          <img
+            class="art-img"
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Alexandre_Cabanel_-_Fallen_Angel.jpg?width=1920"
+            alt="Alexandre Cabanel, L'Ange déchu, 1847, musée Fabre"
+          />
+          <div class="art-edge"></div>
+          <div class="art-bloom"></div>
+        </div>
+        <div class="plate">
+          <span class="plate-a">Alexandre Cabanel</span>
+          <span class="plate-b">L'Ange déchu · 1847 · Musée Fabre</span>
+        </div>
+        <div class="layer wash"></div>
+        <div class="scroll-hint">
+          <div class="eyebrow">Descendre</div>
+          <div class="bar"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="curtain"><div class="curtain-i"></div></div>
+
+    <!-- ════ ACTE I · LE MANIFESTE ═════════════════════ -->
+    <section id="act1-wrap" class="pin-wrap">
+      <div id="act1" class="pin marble-bg">
+        <div class="manifest wrap">
+          <div class="eyebrow" style="color:var(--terra);margin-bottom:clamp(1rem,3vw,2rem)">
+            Acte I — L'Agora
+          </div>
+          <h2 class="h1">
+            <span class="word">Vous</span> <span class="word">tenez</span> <span class="word">un</span>
+            <span class="word">commerce.</span>
+            <span class="word">Pas</span> <span class="word">une</span> <span class="word">agence</span>
+            <span class="word">web.</span>
+            <span class="word hl">Alors</span> <span class="word hl">on</span> <span class="word hl"
+              >s'occupe</span
+            > <span class="word hl">du</span> <span class="word hl">code,</span>
+            <span class="word">et</span> <span class="word">vous</span> <span class="word">de</span>
+            <span class="word">vos</span> <span class="word">clients.</span>
+          </h2>
+          <div class="manifest-foot">
+            <p class="body">
+              Pas de jargon, pas de forfait opaque, pas de chantier qui traîne six mois. Un devis
+              clair, une date de livraison, un artisan responsable de votre projet du premier jour au
+              dernier.
+            </p>
+            <p class="body">
+              Boulangeries, cabinets, garages, restaurants, boutiques : nous travaillons pour des gens
+              qui ont un métier, pas un service informatique.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════ ACTE II · LES TROIS ORDRES ════════════════ -->
+    <section id="act2-wrap" class="pin-wrap">
+      <div id="act2" class="pin marble-bg">
+        <div class="architrave"></div>
+        <div class="pillar pil-l"><span class="pcap"></span><span class="pbase"></span></div>
+        <div class="pillar pil-r"><span class="pcap"></span><span class="pbase"></span></div>
+        <div class="act-head wrap">
+          <div class="eyebrow" style="color:var(--terra)">Acte II — Les trois ordres</div>
+          <h2 class="h2">Trois colonnes, trois besoins</h2>
+        </div>
+        <div class="orders">
+          <div class="order">
+            <div class="order-col">
+              <div class="cap doric"><span class="abacus"></span><span class="echinus"></span></div>
+              <div class="shaft"></div>
+              <div class="base"></div>
+            </div>
+            <div class="order-card">
+              <div class="num">Ordre I · Dorique</div>
+              <h3 class="h3">Site vitrine</h3>
+              <p class="small">
+                Pages, horaires, carte, contact, référencement local. Solide et sans fioriture.
+              </p>
+              <div class="price">dès 1 490 €</div>
+              <div class="eyebrow" style="color:var(--mute)">Livré en 5 jours</div>
+            </div>
+          </div>
+
+          <div class="order">
+            <div class="order-col">
+              <div class="cap ionic">
+                <span class="abacus"></span><span class="volute vl"></span><span class="volute vr"
+                ></span>
+              </div>
+              <div class="shaft"></div>
+              <div class="base"></div>
+            </div>
+            <div class="order-card">
+              <div class="num">Ordre II · Ionique</div>
+              <h3 class="h3">Boutique en ligne</h3>
+              <p class="small">
+                Catalogue, paiement, stocks, livraison, click &amp; collect. Formation incluse.
+              </p>
+              <div class="price">dès 2 990 €</div>
+              <div class="eyebrow" style="color:var(--mute)">Livré en 9 jours</div>
+            </div>
+          </div>
+
+          <div class="order">
+            <div class="order-col">
+              <div class="cap corinth">
+                <span class="abacus"></span><span class="acanthus"></span><span class="acanthus a2"
+                ></span>
+              </div>
+              <div class="shaft"></div>
+              <div class="base"></div>
+            </div>
+            <div class="order-card">
+              <div class="num">Ordre III · Corinthien</div>
+              <h3 class="h3">Outil métier</h3>
+              <p class="small">Réservations, caisse, planning, fiches clients, tableaux de bord.</p>
+              <div class="price">sur devis</div>
+              <div class="eyebrow" style="color:var(--mute)">Livré en 3 semaines</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════ ACTE III · L'ODYSSÉE ══════════════════════ -->
+    <section id="act3-wrap" class="pin-wrap">
+      <div id="act3" class="pin">
+        <div class="corridor">
+          <div class="coffer"></div>
+          <div class="floorplan"></div>
+        </div>
+        <div class="odys-head">
+          <div>
+            <div class="eyebrow" style="color:var(--gold);margin-bottom:.5rem">
+              Acte III — L'Odyssée
+            </div>
+            <h2 class="h2" style="color:var(--marble)">Cinq escales jusqu'à la livraison</h2>
+          </div>
+          <p class="small" style="color:rgba(242,239,233,.62);max-width:30ch">
+            Le même trajet pour chaque projet. Vous savez toujours où vous en êtes.
+          </p>
+        </div>
+
+        <div class="odys-track">
+          <article class="beat">
+            <div class="stele">
+              <span class="stele-finial"></span>
+              <span class="stele-face"><b class="stele-num">I</b></span>
+              <span class="stele-side"></span>
+              <span class="stele-plinth"></span>
+            </div>
+            <div class="beat-body">
+              <div class="eyebrow">Escale I</div>
+              <h3 class="h3">Le rendez-vous</h3>
+              <p class="small">
+                Trente minutes, chez vous ou en visio. On regarde votre métier, vos clients, ce qui
+                vous fait perdre du temps. Aucun engagement.
+              </p>
+            </div>
+          </article>
+
+          <article class="beat">
+            <div class="stele">
+              <span class="stele-finial"></span>
+              <span class="stele-face"><b class="stele-num">II</b></span>
+              <span class="stele-side"></span>
+              <span class="stele-plinth"></span>
+            </div>
+            <div class="beat-body">
+              <div class="eyebrow">Escale II</div>
+              <h3 class="h3">Le devis gravé</h3>
+              <p class="small">
+                Un document d'une page : ce qui est construit, le prix ferme, la date de livraison.
+                Pas de petites lignes, pas de surprise en route.
+              </p>
+            </div>
+          </article>
+
+          <article class="beat">
+            <div class="stele">
+              <span class="stele-finial"></span>
+              <span class="stele-face"><b class="stele-num">III</b></span>
+              <span class="stele-side"></span>
+              <span class="stele-plinth"></span>
+            </div>
+            <div class="beat-body">
+              <div class="eyebrow">Escale III</div>
+              <h3 class="h3">L'atelier</h3>
+              <p class="small">
+                On dessine puis on code. Vous validez la maquette avant la première ligne de code, et
+                vous suivez l'avancement sans avoir à relancer.
+              </p>
+            </div>
+          </article>
+
+          <article class="beat">
+            <div class="stele">
+              <span class="stele-finial"></span>
+              <span class="stele-face"><b class="stele-num">IV</b></span>
+              <span class="stele-side"></span>
+              <span class="stele-plinth"></span>
+            </div>
+            <div class="beat-body">
+              <div class="eyebrow">Escale IV</div>
+              <h3 class="h3">La mise en pierre</h3>
+              <p class="small">
+                Mise en ligne, nom de domaine, e-mails, fiche Google. On branche tout et on vous
+                montre comment vous en servir seul.
+              </p>
+            </div>
+          </article>
+
+          <article class="beat">
+            <div class="stele">
+              <span class="stele-finial"></span>
+              <span class="stele-face"><b class="stele-num">V</b></span>
+              <span class="stele-side"></span>
+              <span class="stele-plinth"></span>
+            </div>
+            <div class="beat-body">
+              <div class="eyebrow">Escale V</div>
+              <h3 class="h3">L'entretien</h3>
+              <p class="small">
+                Hébergement, sauvegardes, correctifs et modifications au fil de l'eau. Votre outil
+                reste vivant, on reste joignable.
+              </p>
+            </div>
+          </article>
+        </div>
+        <div class="odys-prog"><i></i></div>
+      </div>
+    </section>
+
+    <!-- ════ ACTE IV · LE PANTHÉON ═════════════════════ -->
+    <section id="act4-wrap" class="pin-wrap">
+      <div id="act4" class="pin marble-bg">
+        <div class="architrave"><span class="triglyphs"></span></div>
+        <div class="wrap act4-body">
+          <div class="eyebrow" style="color:var(--terra);margin-bottom:.4rem">
+            Acte IV — Le Panthéon
+          </div>
+          <h2 class="h2">Ce qui a été bâti</h2>
+
+          <div class="stats">
+            <div class="stat">
+              <div class="plinth">
+                <span class="pl-face"><b class="n" data-to="64" data-suffix="">0</b></span><span
+                  class="pl-side"></span><span class="pl-top"></span>
+              </div>
+              <p class="small">commerces équipés depuis l'ouverture</p>
+            </div>
+            <div class="stat">
+              <div class="plinth">
+                <span class="pl-face"><b class="n" data-to="7.4" data-suffix=" j">0</b></span><span
+                  class="pl-side"></span><span class="pl-top"></span>
+              </div>
+              <p class="small">délai moyen, du devis à la mise en ligne</p>
+            </div>
+            <div class="stat">
+              <div class="plinth">
+                <span class="pl-face"><b class="n" data-to="4.9" data-suffix="">0</b></span><span
+                  class="pl-side"></span><span class="pl-top"></span>
+              </div>
+              <p class="small">note moyenne sur 61 avis vérifiés</p>
+            </div>
+            <div class="stat">
+              <div class="plinth">
+                <span class="pl-face"><b class="n" data-to="0" data-suffix="">0</b></span><span
+                  class="pl-side"></span><span class="pl-top"></span>
+              </div>
+              <p class="small">projet livré hors délai</p>
+            </div>
+          </div>
+
+          <div class="roster">
+            <div class="roster-row">
+              <div class="who">Boulangerie Solon</div>
+              <div class="what">Vitrine + commande de pains, click &amp; collect</div>
+              <div class="when">2026 · Ordre II</div>
+            </div>
+            <div class="roster-row">
+              <div class="who">Garage Hélios</div>
+              <div class="what">Rendez-vous atelier et suivi des réparations</div>
+              <div class="when">2026 · Ordre III</div>
+            </div>
+            <div class="roster-row">
+              <div class="who">Cabinet Dubois</div>
+              <div class="what">Vitrine, agenda partagé, espace documents</div>
+              <div class="when">2026 · Ordre III</div>
+            </div>
+            <div class="roster-row">
+              <div class="who">Fleurs d'Attique</div>
+              <div class="what">Boutique en ligne, livraison par créneaux</div>
+              <div class="when">2026 · Ordre II</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════ ACTE V · L'ORACLE ═════════════════════════ -->
+    <section id="act5-wrap" class="pin-wrap">
+      <div id="act5" class="pin">
+        <div class="glow"></div>
+        <div class="tripod-stage">
+          <div class="laurel">
+            <svg viewBox="0 0 400 400" aria-hidden="true">
+              <circle cx="200" cy="200" r="150" fill="none" stroke="rgba(201,162,39,.3)" stroke-width="1.5"></circle>
+              <g fill="rgba(201,162,39,.5)">
+                <ellipse cx="200" cy="50" rx="7" ry="17"></ellipse><ellipse cx="251" cy="59" rx="7" ry="17" transform="rotate(20 251 59)"></ellipse>
+                <ellipse cx="296" cy="85" rx="7" ry="17" transform="rotate(40 296 85)"></ellipse><ellipse cx="330" cy="124" rx="7" ry="17" transform="rotate(60 330 124)"></ellipse>
+                <ellipse cx="346" cy="172" rx="7" ry="17" transform="rotate(80 346 172)"></ellipse><ellipse cx="346" cy="228" rx="7" ry="17" transform="rotate(100 346 228)"></ellipse>
+                <ellipse cx="330" cy="276" rx="7" ry="17" transform="rotate(120 330 276)"></ellipse><ellipse cx="296" cy="315" rx="7" ry="17" transform="rotate(140 296 315)"></ellipse>
+                <ellipse cx="251" cy="341" rx="7" ry="17" transform="rotate(160 251 341)"></ellipse><ellipse cx="200" cy="350" rx="7" ry="17"></ellipse>
+                <ellipse cx="149" cy="341" rx="7" ry="17" transform="rotate(20 149 341)"></ellipse><ellipse cx="104" cy="315" rx="7" ry="17" transform="rotate(40 104 315)"></ellipse>
+                <ellipse cx="70" cy="276" rx="7" ry="17" transform="rotate(60 70 276)"></ellipse><ellipse cx="54" cy="228" rx="7" ry="17" transform="rotate(80 54 228)"></ellipse>
+                <ellipse cx="54" cy="172" rx="7" ry="17" transform="rotate(100 54 172)"></ellipse><ellipse cx="70" cy="124" rx="7" ry="17" transform="rotate(120 70 124)"></ellipse>
+                <ellipse cx="104" cy="85" rx="7" ry="17" transform="rotate(140 104 85)"></ellipse><ellipse cx="149" cy="59" rx="7" ry="17" transform="rotate(160 149 59)"></ellipse>
+              </g>
+            </svg>
+          </div>
+          <div class="tripod">
+            <span class="vapor"></span>
+            <span class="bowl"></span>
+            <span class="leg l1"></span><span class="leg l2"></span><span class="leg l3"></span>
+          </div>
+        </div>
+        <div class="oracle">
+          <div class="eyebrow" style="color:var(--gold)">Acte V — L'Oracle</div>
+          <h2 class="h1">Dites-nous ce qui<br />vous freine</h2>
+          <p class="lead">
+            Trente minutes, gratuites, sans engagement. Vous repartez avec un avis franc sur ce qu'il
+            faut construire — et sur ce qu'il ne faut surtout pas payer.
+          </p>
+          <div class="btn-row">
+            <a href="#act5" class="btn solid">Réserver un rendez-vous</a>
+            <a href="#act2" class="btn">Voir les trois ordres</a>
+          </div>
+          <p class="small" style="color:rgba(242,239,233,.62)">
+            Ou par téléphone : 01 84 00 00 00 — du lundi au samedi, 9h–19h
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="stylobate">
+        <div class="step s1"></div>
+        <div class="step s2"></div>
+        <div class="step s3"></div>
+        <div class="foot-stumps">
+          <span class="stump"></span><span class="stump"></span><span class="stump"></span>
+          <span class="stump"></span><span class="stump"></span><span class="stump"></span>
+          <span class="stump"></span><span class="stump"></span>
+        </div>
+      </div>
+
+      <div class="foot-body">
+        <div class="wrap">
+          <div class="foot-crown">
+            <div class="foot-mark">BYU</div>
+            <p class="foot-motto">Atelier de développement · Paris</p>
+          </div>
+
+          <div class="meander" style="opacity:.3;margin:clamp(1.2rem,3vh,2rem) 0"></div>
+
+          <div class="foot-grid">
+            <section class="foot-col">
+              <h4>L'atelier</h4>
+              <ul>
+                <li>BYU — développement sur-mesure</li>
+                <li>14 rue des Artisans, 75011 Paris</li>
+                <li>SIRET 000 000 000 00000</li>
+              </ul>
+            </section>
+            <section class="foot-col">
+              <h4>Les trois ordres</h4>
+              <ul>
+                <li><a href="#act2">Site vitrine — dès 1 490 €</a></li>
+                <li><a href="#act2">Boutique en ligne — dès 2 990 €</a></li>
+                <li><a href="#act2">Outil métier — sur devis</a></li>
+                <li><a href="#act3">Entretien &amp; hébergement</a></li>
+              </ul>
+            </section>
+            <section class="foot-col">
+              <h4>Nous joindre</h4>
+              <ul>
+                <li><a href="#act5">bonjour@byu.fr</a></li>
+                <li><a href="#act5">01 84 00 00 00</a></li>
+                <li>Du lundi au samedi, 9h–19h</li>
+                <li>Réponse sous 24 h ouvrées</li>
+              </ul>
+            </section>
+            <section class="foot-col">
+              <h4>Nos repères</h4>
+              <ul class="tenets">
+                <li>Devis ferme, prix annoncé</li>
+                <li>Date de livraison contractuelle</li>
+                <li>Code et accès vous appartiennent</li>
+              </ul>
+            </section>
+          </div>
+
+          <div class="foot-legal">
+            <span>© 2026 BYU · Tous droits réservés</span>
+            <span><a href="#act1">Mentions légales</a> · <a href="#act1">Confidentialité</a></span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <div class="thread" aria-hidden="true">
+      <i class="thread-trail"></i>
+      <i class="thread-core">
+        <svg class="tear" viewBox="0 0 100 140" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <radialGradient id="tearLens" cx="42%" cy="72%" r="62%">
+              <stop offset="0%" stop-color="#F2FAFF" stop-opacity=".16"></stop>
+              <stop offset="52%" stop-color="#BFD8EE" stop-opacity=".38"></stop>
+              <stop offset="86%" stop-color="#6E90B4" stop-opacity=".72"></stop>
+              <stop offset="100%" stop-color="#3D5B7C" stop-opacity=".9"></stop>
+            </radialGradient>
+            <linearGradient id="tearBody" x1="18%" y1="6%" x2="86%" y2="96%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".82"></stop>
+              <stop offset="40%" stop-color="#DCEDFC" stop-opacity=".5"></stop>
+              <stop offset="100%" stop-color="#9FC0DE" stop-opacity=".62"></stop>
+            </linearGradient>
+            <radialGradient id="tearCaustic" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".95"></stop>
+              <stop offset="60%" stop-color="#EAF6FF" stop-opacity=".42"></stop>
+              <stop offset="100%" stop-color="#EAF6FF" stop-opacity="0"></stop>
+            </radialGradient>
+            <linearGradient id="tearSpec" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".98"></stop>
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"></stop>
+            </linearGradient>
+            <clipPath id="tearClip">
+              <path d="M50 5 C52 33 87 65 87 95 A37 37 0 0 1 13 95 C13 65 48 33 50 5 Z"></path>
+            </clipPath>
+          </defs>
+          <g class="tear-shape">
+            <path class="tear-fill" d="M50 5 C52 33 87 65 87 95 A37 37 0 0 1 13 95 C13 65 48 33 50 5 Z" fill="url(#tearBody)"></path>
+            <path class="tear-lens" d="M50 5 C52 33 87 65 87 95 A37 37 0 0 1 13 95 C13 65 48 33 50 5 Z" fill="url(#tearLens)"></path>
+            <g clip-path="url(#tearClip)">
+              <ellipse class="tear-caustic" cx="52" cy="108" rx="26" ry="15" fill="url(#tearCaustic)"></ellipse>
+              <ellipse class="tear-spec" cx="34" cy="86" rx="11" ry="17" fill="url(#tearSpec)" transform="rotate(-22 34 86)"></ellipse>
+              <ellipse class="tear-spec2" cx="44" cy="46" rx="3.4" ry="8" fill="#FFFFFF" opacity=".72" transform="rotate(-12 44 46)"></ellipse>
+              <path class="tear-rim" d="M20 104 A34 34 0 0 0 80 104" fill="none" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="3.2"></path>
+            </g>
+            <path class="tear-edge" d="M50 5 C52 33 87 65 87 95 A37 37 0 0 1 13 95 C13 65 48 33 50 5 Z" fill="none" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="1.4"></path>
+          </g>
+        </svg>
+      </i>
+    </div>
+    <script is:inline src="/site/scroll.js"></script>
+  </body>
+</html>
