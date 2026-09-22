@@ -1,449 +1,260 @@
 ---
-// Site vitrine de l'agence BYU — « Le musée ».
-// Le hero garde le temple + L'Ange déchu. Chaque acte devient une salle de
-// galerie présentant une œuvre classique (domaine public, Wikimedia Commons),
-// encadrée comme le hero, avec le texte de l'offre. Styles/moteur servis
-// verbatim depuis public/site/ (structure DOM exacte requise par le scroll).
-
-// Œuvres (domaine public) — chargées via l'API FilePath de Wikimedia Commons.
-const ART = {
-  fallen: 'https://commons.wikimedia.org/wiki/Special:FilePath/Alexandre_Cabanel_-_Fallen_Angel.jpg?width=1920',
-  agora: 'https://commons.wikimedia.org/wiki/Special:FilePath/Jean-L%C3%A9on_G%C3%A9r%C3%B4me_-_The_Carpet_Merchant_-_Google_Art_Project.jpg?width=1600',
-  ordres: 'https://commons.wikimedia.org/wiki/Special:FilePath/Parthenon_%281871%29_Frederic_Edwin_Church.jpg?width=1600',
-  odyssee: 'https://commons.wikimedia.org/wiki/Special:FilePath/John_William_Waterhouse_-_Ulysses_and_the_Sirens_%281891%29.jpg?width=1600',
-  pantheon: 'https://commons.wikimedia.org/wiki/Special:FilePath/Cole_Thomas_The_Consummation_The_Course_of_the_Empire_1836.jpg?width=1600',
-  oracle: 'https://commons.wikimedia.org/wiki/Special:FilePath/John_Collier_-_Priestess_of_Delphi.jpg?width=1600',
-};
+// Site vitrine de l'agence BYU — expérience cinématique, sombre, très animée.
+// Canvas de particules 3D (tunnel), reveals au scroll, cartes en tilt 3D,
+// galerie de créations en éventail 3D. Styles/moteur servis depuis public/site/.
 ---
 
 <!doctype html>
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <title>BYU — Ateliers numériques pour commerçants</title>
+    <title>BYU — On code des sites qui vendent</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="BYU — atelier de développement pour commerçants et artisans : site vitrine, boutique en ligne et outils métier. Devis ferme, date de livraison contractuelle."
+      content="BYU — studio de développement web pour commerçants et artisans. Sites vitrines, boutiques en ligne et outils métier. Devis ferme, livraison rapide."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/site/styles.css" />
   </head>
   <body>
-    <div class="grain"></div>
+    <div class="bg"></div>
+    <canvas id="hero-canvas"></canvas>
 
     <nav class="nav">
-      <div class="nav-mark">BYU</div>
+      <a href="#top" class="brand"><span class="orb"></span>BYU</a>
       <div class="nav-links">
-        <a href="#act2">Services</a>
-        <a href="#act3">Méthode</a>
-        <a href="#actgal">Créations</a>
-        <a href="#act5" class="nav-cta">Consulter l'oracle</a>
+        <a href="#services">Services</a>
+        <a href="#process">Méthode</a>
+        <a href="#works">Créations</a>
+        <a href="#contact" class="btn">Consulter</a>
       </div>
     </nav>
 
-    <!-- ════ ACTE 0 · LE TEMPLE ════════════════════════ -->
-    <section id="hero-wrap" class="pin-wrap">
-      <div id="hero" class="pin marble-bg">
-        <div class="architrave"></div>
-        <div class="pillar pil-l"><span class="pcap"></span><span class="pbase"></span></div>
-        <div class="pillar pil-r"><span class="pcap"></span><span class="pbase"></span></div>
-        <div class="title">
-          <div class="eyebrow">Atelier de développement · depuis 2026</div>
-          <h1 class="h-hero">Techné</h1>
-          <p class="hero-sub">De la chute naît l'ouvrage.</p>
-          <div class="meander dark" style="width:110px;margin:clamp(.4rem,1vh,.7rem) auto 0"></div>
+    <!-- ══ HERO ══════════════════════════════════════ -->
+    <header id="top" class="hero">
+      <div class="hero-inner">
+        <div class="kicker">Studio de développement · depuis 2026</div>
+        <h1 class="display hero-title">
+          <span class="line">
+            <span class="w" style="animation-delay:.15s">On</span>
+            <span class="w" style="animation-delay:.22s">code</span>
+            <span class="w" style="animation-delay:.29s">des</span>
+            <span class="w" style="animation-delay:.36s">sites</span>
+          </span>
+          <span class="line">
+            <span class="w" style="animation-delay:.44s">qui</span>
+            <span class="w grad" style="animation-delay:.52s">vendent.</span>
+          </span>
+        </h1>
+        <p class="lead hero-sub">
+          Vitrines, boutiques et outils sur-mesure pour commerçants et artisans. Devis ferme, date de
+          livraison, code qui vous appartient.
+        </p>
+        <div class="btn-row">
+          <a href="#contact" class="btn">Démarrer un projet</a>
+          <a href="#works" class="btn btn-ghost">Voir nos créations</a>
         </div>
-        <div class="artwork">
-          <img class="art-img" src={ART.fallen} alt="Figure ailée émergeant de la pénombre" />
-          <div class="art-edge"></div>
-          <div class="art-bloom"></div>
-        </div>
-        <div class="layer wash"></div>
-        <div class="scroll-hint">
-          <div class="eyebrow">Descendre</div>
-          <div class="bar"></div>
-        </div>
+      </div>
+      <div class="scroll-cue"><span>Scroll</span><span class="rail"></span></div>
+    </header>
+
+    <!-- ══ STATEMENT ═════════════════════════════════ -->
+    <section class="section wrap">
+      <p class="statement">
+        <span class="g">Vous</span> <span class="g">tenez</span> <span class="g">un</span>
+        <span class="g">commerce,</span> <span class="g">pas</span> <span class="g">une</span>
+        <span class="g">agence</span> <span class="g">web.</span>
+        <span class="em">On s'occupe du code —</span> <span class="g">vous,</span>
+        <span class="g">de</span> <span class="g">vos</span> <span class="g">clients.</span>
+      </p>
+    </section>
+
+    <!-- ══ SERVICES ══════════════════════════════════ -->
+    <section id="services" class="section wrap">
+      <div class="section-head" data-rise>
+        <div class="kicker">Ce qu'on construit</div>
+        <h2 class="h2">Trois formules, un prix ferme</h2>
+        <p class="lead">Pas de forfait opaque. Vous savez ce que vous payez et quand c'est livré.</p>
+      </div>
+      <div class="plans">
+        <article class="plan" data-rise>
+          <div class="tier">Formule I</div>
+          <div class="name">Site vitrine</div>
+          <div class="price">1 490 €<small> · livré en 5 j</small></div>
+          <p class="desc">Pour être trouvé et inspirer confiance.</p>
+          <ul>
+            <li>Pages, horaires, contact</li>
+            <li>Référencement local (Google)</li>
+            <li>Mobile, rapide, sécurisé</li>
+          </ul>
+        </article>
+        <article class="plan featured" data-rise>
+          <div class="badge">Le plus demandé</div>
+          <div class="tier">Formule II</div>
+          <div class="name">Boutique en ligne</div>
+          <div class="price">2 990 €<small> · livré en 9 j</small></div>
+          <p class="desc">Vendez en ligne, encaissez, livrez.</p>
+          <ul>
+            <li>Catalogue &amp; paiement</li>
+            <li>Stocks, livraison, click &amp; collect</li>
+            <li>Formation incluse</li>
+          </ul>
+        </article>
+        <article class="plan" data-rise>
+          <div class="tier">Formule III</div>
+          <div class="name">Outil métier</div>
+          <div class="price">Sur devis</div>
+          <p class="desc">Réservations, caisse, planning, clients.</p>
+          <ul>
+            <li>Conçu pour votre métier</li>
+            <li>Tableaux de bord</li>
+            <li>Évolutif dans le temps</li>
+          </ul>
+        </article>
       </div>
     </section>
 
-    <div class="curtain"><div class="curtain-i"></div></div>
+    <!-- ══ PROCESS ═══════════════════════════════════ -->
+    <section id="process" class="section wrap">
+      <div class="section-head" data-rise>
+        <div class="kicker">La méthode</div>
+        <h2 class="h2">Du premier appel à la mise en ligne</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><div class="body"><h3 class="h3">Le rendez-vous</h3><p>30 minutes, chez vous ou en visio. On cerne votre métier et vos priorités. Sans engagement.</p></div></div>
+        <div class="step"><div class="num">2</div><div class="body"><h3 class="h3">Le devis ferme</h3><p>Une page : ce qui est construit, le prix, la date de livraison. Pas de petites lignes.</p></div></div>
+        <div class="step"><div class="num">3</div><div class="body"><h3 class="h3">L'atelier</h3><p>On dessine, vous validez la maquette, puis on code. Vous suivez l'avancement en direct.</p></div></div>
+        <div class="step"><div class="num">4</div><div class="body"><h3 class="h3">La mise en ligne</h3><p>Domaine, e-mails, fiche Google, hébergement sécurisé. On branche tout et on vous forme.</p></div></div>
+        <div class="step"><div class="num">5</div><div class="body"><h3 class="h3">Le suivi</h3><p>Sauvegardes, correctifs et évolutions au fil de l'eau. On reste joignable.</p></div></div>
+      </div>
+    </section>
 
-    <!-- ════ ACTE I · L'AGORA ══════════════════════════ -->
-    <section id="act1-wrap" class="room-wrap">
-      <div id="act1" class="room light marble-bg">
-        <div class="room-inner">
-          <div class="room-copy" data-rise>
-            <div class="eyebrow terra">Acte I — L'Agora</div>
-            <div class="meander dark" style="width:120px"></div>
-            <h2 class="h1">Vous tenez un commerce.<br />Pas une agence web.</h2>
-            <p class="body">
-              Pas de jargon, pas de forfait opaque, pas de chantier qui traîne six mois. Un devis
-              clair, une date de livraison, un artisan responsable de votre projet du premier jour au
-              dernier.
-            </p>
-            <p class="body">
-              Boulangeries, cabinets, garages, restaurants, boutiques : nous travaillons pour des
-              gens qui ont un métier, pas un service informatique.
-            </p>
+    <!-- ══ CRÉATIONS ═════════════════════════════════ -->
+    <section id="works" class="section wrap">
+      <div class="section-head" data-rise>
+        <div class="kicker">La galerie</div>
+        <h2 class="h2">Nos créations</h2>
+        <p class="lead">Chaque site est taillé pour un métier. Quelques pièces de l'atelier.</p>
+      </div>
+      <div class="works">
+        <article class="work">
+          <div class="browser">
+            <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><i class="url">atelier-lefevre.fr</i></div>
+            <div class="screen artisan"><div class="m-nav"><b>Atelier Lefèvre</b><span>Devis</span></div><div class="m-hero"><span class="m-h">On bâtit du solide</span><span class="m-btn">Demander un devis</span></div><div class="m-cards"><i></i><i></i><i></i></div></div>
           </div>
-          <figure class="frame r-portrait order-img" data-rise>
-            <div class="canvas">
-              <img src={ART.agora} alt="Marchand présentant ses étoffes sur la place du marché" loading="lazy" />
-              <span class="art-edge"></span>
-            </div>
-          </figure>
-        </div>
+          <div class="work-cap"><h3>Atelier Lefèvre</h3><span class="meta"><span class="live">● En ligne</span> · Vitrine</span></div>
+        </article>
+        <article class="work">
+          <div class="browser">
+            <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><i class="url">meridian-conseil.fr</i></div>
+            <div class="screen cabinet"><div class="m-nav"><b>Meridian</b><span>Rendez-vous</span></div><div class="m-hero"><span class="m-h">Décisions claires</span><span class="m-btn">Échanger</span></div><div class="m-cards"><i></i><i></i><i></i></div></div>
+          </div>
+          <div class="work-cap"><h3>Meridian Conseil</h3><span class="meta"><span class="live">● En ligne</span> · Premium</span></div>
+        </article>
+        <article class="work">
+          <div class="browser">
+            <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><i class="url">boulangerie-solon.fr</i></div>
+            <div class="screen boulangerie"><div class="m-nav"><b>Solon</b><span>Commander</span></div><div class="m-hero"><span class="m-h">Le pain du jour</span><span class="m-btn">Click &amp; collect</span></div><div class="m-cards"><i></i><i></i><i></i></div></div>
+          </div>
+          <div class="work-cap"><h3>Boulangerie Solon</h3><span class="meta">Boutique</span></div>
+        </article>
+        <article class="work">
+          <div class="browser">
+            <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><i class="url">garage-helios.fr</i></div>
+            <div class="screen garage"><div class="m-nav"><b>Hélios</b><span>RDV atelier</span></div><div class="m-hero"><span class="m-h">Votre auto, suivie</span><span class="m-btn">Prendre RDV</span></div><div class="m-cards"><i></i><i></i><i></i></div></div>
+          </div>
+          <div class="work-cap"><h3>Garage Hélios</h3><span class="meta">Outil métier</span></div>
+        </article>
+        <article class="work">
+          <div class="browser">
+            <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><i class="url">trattoria-nord.fr</i></div>
+            <div class="screen resto"><div class="m-nav"><b>Trattoria</b><span>Réserver</span></div><div class="m-hero"><span class="m-h">La table du soir</span><span class="m-btn">Réserver</span></div><div class="m-cards"><i></i><i></i><i></i></div></div>
+          </div>
+          <div class="work-cap"><h3>Trattoria Nord</h3><span class="meta">Vitrine + résa</span></div>
+        </article>
+        <article class="work">
+          <div class="browser">
+            <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><i class="url">fleurs-attique.fr</i></div>
+            <div class="screen fleuriste"><div class="m-nav"><b>Attique</b><span>Boutique</span></div><div class="m-hero"><span class="m-h">Fleurs du jour</span><span class="m-btn">Commander</span></div><div class="m-cards"><i></i><i></i><i></i></div></div>
+          </div>
+          <div class="work-cap"><h3>Fleurs d'Attique</h3><span class="meta">Boutique</span></div>
+        </article>
       </div>
     </section>
 
-    <!-- ════ ACTE II · LES TROIS ORDRES ════════════════ -->
-    <section id="act2-wrap" class="room-wrap">
-      <div id="act2" class="room dark">
-        <div class="room-inner">
-          <figure class="frame r-wide" data-rise>
-            <div class="canvas">
-              <img src={ART.ordres} alt="Temple antique à colonnes au crépuscule" loading="lazy" />
-              <span class="art-edge"></span>
-            </div>
-          </figure>
-          <div class="room-copy" data-rise>
-            <div class="eyebrow gold">Acte II — Les trois ordres</div>
-            <div class="meander" style="width:120px"></div>
-            <h2 class="h2">Trois colonnes, trois besoins</h2>
-            <ul class="orders-list">
-              <li>
-                <span class="ord-k">Ordre I · Dorique</span>
-                <span class="ord-t">Site vitrine</span>
-                <span class="ord-d">Pages, horaires, carte, contact, référencement local. Solide et sans fioriture.</span>
-                <span class="ord-p">dès 1 490 € · livré en 5 jours</span>
-              </li>
-              <li>
-                <span class="ord-k">Ordre II · Ionique</span>
-                <span class="ord-t">Boutique en ligne</span>
-                <span class="ord-d">Catalogue, paiement, stocks, livraison, click &amp; collect. Formation incluse.</span>
-                <span class="ord-p">dès 2 990 € · livré en 9 jours</span>
-              </li>
-              <li>
-                <span class="ord-k">Ordre III · Corinthien</span>
-                <span class="ord-t">Outil métier</span>
-                <span class="ord-d">Réservations, caisse, planning, fiches clients, tableaux de bord.</span>
-                <span class="ord-p">sur devis · livré en 3 semaines</span>
-              </li>
+    <!-- ══ STATS ═════════════════════════════════════ -->
+    <section class="section wrap">
+      <div class="stats" data-rise>
+        <div class="stat"><div class="n grad" data-to="64">0</div><div class="l">commerces équipés</div></div>
+        <div class="stat"><div class="n grad" data-to="7.4" data-suffix=" j">0</div><div class="l">du devis à la mise en ligne</div></div>
+        <div class="stat"><div class="n grad" data-to="4.9">0</div><div class="l">note sur 61 avis</div></div>
+        <div class="stat"><div class="n grad" data-to="100" data-suffix=" %">0</div><div class="l">livrés dans les délais</div></div>
+      </div>
+    </section>
+
+    <!-- ══ CTA ═══════════════════════════════════════ -->
+    <section id="contact" class="section wrap">
+      <div class="cta" data-rise>
+        <div class="kicker">On en parle ?</div>
+        <h2 class="h2" style="margin:.6rem 0 .4rem">Dites-nous ce qui vous freine</h2>
+        <p class="lead" style="max-width:46ch;margin-inline:auto">
+          30 minutes, gratuites, sans engagement. Vous repartez avec un avis franc — et un devis clair.
+        </p>
+        <div class="btn-row">
+          <a href="mailto:bonjour@byu.fr" class="btn">Réserver un appel</a>
+          <a href="#works" class="btn btn-ghost">Revoir les créations</a>
+        </div>
+        <p class="phone">bonjour@byu.fr · 01 84 00 00 00 · lun–sam, 9h–19h</p>
+      </div>
+    </section>
+
+    <!-- ══ FOOTER ════════════════════════════════════ -->
+    <footer>
+      <div class="wrap">
+        <div class="foot-grid">
+          <div class="foot-brand">
+            <a href="#top" class="brand"><span class="orb"></span>BYU</a>
+            <p>Studio de développement web sur-mesure pour commerçants et artisans. Paris.</p>
+          </div>
+          <div class="foot-col">
+            <h4>Services</h4>
+            <ul>
+              <li><a href="#services">Site vitrine</a></li>
+              <li><a href="#services">Boutique en ligne</a></li>
+              <li><a href="#services">Outil métier</a></li>
+              <li><a href="#process">Suivi &amp; hébergement</a></li>
+            </ul>
+          </div>
+          <div class="foot-col">
+            <h4>Studio</h4>
+            <ul>
+              <li><a href="#works">Créations</a></li>
+              <li><a href="#process">Méthode</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="foot-col">
+            <h4>Contact</h4>
+            <ul>
+              <li>bonjour@byu.fr</li>
+              <li>01 84 00 00 00</li>
+              <li>lun–sam · 9h–19h</li>
             </ul>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- ════ ACTE III · L'ODYSSÉE ══════════════════════ -->
-    <section id="act3-wrap" class="room-wrap">
-      <div id="act3" class="room light marble-bg">
-        <div class="room-inner">
-          <div class="room-copy" data-rise>
-            <div class="eyebrow terra">Acte III — L'Odyssée</div>
-            <div class="meander dark" style="width:120px"></div>
-            <h2 class="h2">Cinq escales jusqu'à la livraison</h2>
-            <ol class="escales">
-              <li>
-                <h3>Le rendez-vous</h3>
-                <p>Trente minutes, chez vous ou en visio. On regarde votre métier et ce qui vous fait perdre du temps. Aucun engagement.</p>
-              </li>
-              <li>
-                <h3>Le devis gravé</h3>
-                <p>Un document d'une page : ce qui est construit, le prix ferme, la date de livraison. Pas de petites lignes.</p>
-              </li>
-              <li>
-                <h3>L'atelier</h3>
-                <p>On dessine puis on code. Vous validez la maquette avant la première ligne de code.</p>
-              </li>
-              <li>
-                <h3>La mise en pierre</h3>
-                <p>Mise en ligne, nom de domaine, e-mails, fiche Google. On branche tout et on vous forme.</p>
-              </li>
-              <li>
-                <h3>L'entretien</h3>
-                <p>Hébergement, sauvegardes, correctifs et modifications au fil de l'eau.</p>
-              </li>
-            </ol>
-          </div>
-          <figure class="frame r-pano order-img" data-rise>
-            <div class="canvas">
-              <img src={ART.odyssee} alt="Navigateur affrontant la mer, scène mythologique" loading="lazy" />
-              <span class="art-edge"></span>
-            </div>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- ════ ACTE IV · LA GALERIE (créations) ══════════ -->
-    <section id="actgal-wrap" class="room-wrap">
-      <div id="actgal" class="room dark stacked">
-        <div class="room-inner">
-          <div class="room-copy" data-rise style="justify-items:center">
-            <div class="eyebrow gold">Acte IV — La Galerie</div>
-            <div class="meander" style="width:120px;margin-inline:auto"></div>
-            <h2 class="h2">Nos créations</h2>
-            <p class="body" style="max-width:54ch;text-align:center">
-              Chaque site est taillé pour un métier — vitrine, boutique ou outil sur-mesure. Voici
-              quelques pièces de l'atelier.
-            </p>
-          </div>
-
-          <div class="creations">
-            <article class="creation">
-              <div class="browser">
-                <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><i class="url">atelier-lefevre.fr</i></div>
-                <div class="screen artisan">
-                  <div class="m-nav"><b>Atelier Lefèvre</b><span>Devis</span></div>
-                  <div class="m-hero"><span class="m-h">On bâtit du solide</span><span class="m-btn">Demander un devis</span></div>
-                  <div class="m-cards"><i></i><i></i><i></i></div>
-                </div>
-              </div>
-              <div class="creation-cap"><h3>Atelier Lefèvre</h3><p><span class="tag-live">● En ligne</span> · Artisan maçon · Vitrine</p></div>
-            </article>
-
-            <article class="creation">
-              <div class="browser">
-                <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><i class="url">meridian-conseil.fr</i></div>
-                <div class="screen cabinet">
-                  <div class="m-nav"><b>Meridian</b><span>Rendez-vous</span></div>
-                  <div class="m-hero"><span class="m-h">Décisions claires</span><span class="m-btn">Échanger</span></div>
-                  <div class="m-cards"><i></i><i></i><i></i></div>
-                </div>
-              </div>
-              <div class="creation-cap"><h3>Meridian Conseil</h3><p><span class="tag-live">● En ligne</span> · Cabinet · Premium</p></div>
-            </article>
-
-            <article class="creation">
-              <div class="browser">
-                <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><i class="url">boulangerie-solon.fr</i></div>
-                <div class="screen boulangerie">
-                  <div class="m-nav"><b>Solon</b><span>Commander</span></div>
-                  <div class="m-hero"><span class="m-h">Le pain du jour</span><span class="m-btn">Click &amp; collect</span></div>
-                  <div class="m-cards"><i></i><i></i><i></i></div>
-                </div>
-              </div>
-              <div class="creation-cap"><h3>Boulangerie Solon</h3><p>Boulangerie · Boutique</p></div>
-            </article>
-
-            <article class="creation">
-              <div class="browser">
-                <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><i class="url">garage-helios.fr</i></div>
-                <div class="screen garage">
-                  <div class="m-nav"><b>Hélios</b><span>RDV atelier</span></div>
-                  <div class="m-hero"><span class="m-h">Votre auto, suivie</span><span class="m-btn">Prendre RDV</span></div>
-                  <div class="m-cards"><i></i><i></i><i></i></div>
-                </div>
-              </div>
-              <div class="creation-cap"><h3>Garage Hélios</h3><p>Garage · Outil métier</p></div>
-            </article>
-
-            <article class="creation">
-              <div class="browser">
-                <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><i class="url">trattoria-nord.fr</i></div>
-                <div class="screen resto">
-                  <div class="m-nav"><b>Trattoria</b><span>Réserver</span></div>
-                  <div class="m-hero"><span class="m-h">La table du soir</span><span class="m-btn">Réserver</span></div>
-                  <div class="m-cards"><i></i><i></i><i></i></div>
-                </div>
-              </div>
-              <div class="creation-cap"><h3>Trattoria Nord</h3><p>Restaurant · Vitrine + résa</p></div>
-            </article>
-
-            <article class="creation">
-              <div class="browser">
-                <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><i class="url">fleurs-attique.fr</i></div>
-                <div class="screen fleuriste">
-                  <div class="m-nav"><b>Attique</b><span>Boutique</span></div>
-                  <div class="m-hero"><span class="m-h">Fleurs du jour</span><span class="m-btn">Commander</span></div>
-                  <div class="m-cards"><i></i><i></i><i></i></div>
-                </div>
-              </div>
-              <div class="creation-cap"><h3>Fleurs d'Attique</h3><p>Fleuriste · Boutique</p></div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ════ ACTE V · LE PANTHÉON ══════════════════════ -->
-    <section id="act4-wrap" class="room-wrap">
-      <div id="act4" class="room dark stacked">
-        <div class="room-inner">
-          <div class="room-copy" data-rise style="justify-items:center">
-            <div class="eyebrow gold">Acte V — Le Panthéon</div>
-            <div class="meander" style="width:120px;margin-inline:auto"></div>
-            <h2 class="h2">Ce qui a été bâti</h2>
-          </div>
-          <figure class="frame r-wide" data-rise style="max-width:820px">
-            <div class="canvas">
-              <img src={ART.pantheon} alt="Cité antique triomphale au faîte de sa gloire" loading="lazy" />
-              <span class="art-edge"></span>
-            </div>
-          </figure>
-          <ul class="stats-row" data-rise>
-            <li class="stat"><span class="n" data-to="64">0</span><span class="small">commerces équipés</span></li>
-            <li class="stat"><span class="n" data-to="7.4" data-suffix=" j">0</span><span class="small">du devis à la mise en ligne</span></li>
-            <li class="stat"><span class="n" data-to="4.9">0</span><span class="small">note sur 61 avis vérifiés</span></li>
-            <li class="stat"><span class="n" data-to="0">0</span><span class="small">projet livré hors délai</span></li>
-          </ul>
-          <ul class="roster2" data-rise>
-            <li><span class="who">Boulangerie Solon</span><span class="what">Vitrine + commande de pains, click &amp; collect</span><span class="when">2026 · Ordre II</span></li>
-            <li><span class="who">Garage Hélios</span><span class="what">Rendez-vous atelier et suivi des réparations</span><span class="when">2026 · Ordre III</span></li>
-            <li><span class="who">Cabinet Dubois</span><span class="what">Vitrine, agenda partagé, espace documents</span><span class="when">2026 · Ordre III</span></li>
-            <li><span class="who">Fleurs d'Attique</span><span class="what">Boutique en ligne, livraison par créneaux</span><span class="when">2026 · Ordre II</span></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ════ ACTE V · L'ORACLE ═════════════════════════ -->
-    <section id="act5-wrap" class="room-wrap">
-      <div id="act5" class="room aegean">
-        <div class="glow"></div>
-        <div class="room-inner">
-          <figure class="frame r-portrait" data-rise>
-            <div class="canvas">
-              <img src={ART.oracle} alt="Prêtresse rendant un oracle dans les vapeurs" loading="lazy" />
-              <span class="art-edge"></span>
-            </div>
-          </figure>
-          <div class="room-copy oracle2" data-rise>
-            <div class="eyebrow gold">Acte VI — L'Oracle</div>
-            <div class="meander" style="width:120px"></div>
-            <h2 class="h1">Dites-nous ce qui vous freine</h2>
-            <p class="lead">
-              Trente minutes, gratuites, sans engagement. Vous repartez avec un avis franc sur ce
-              qu'il faut construire — et sur ce qu'il ne faut surtout pas payer.
-            </p>
-            <div class="btn-row">
-              <a href="#act5" class="btn solid">Réserver un rendez-vous</a>
-              <a href="#act2" class="btn">Voir les trois ordres</a>
-            </div>
-            <p class="small" style="opacity:.72">
-              Ou par téléphone : 01 84 00 00 00 — du lundi au samedi, 9h–19h
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      <div class="stylobate">
-        <div class="step s1"></div>
-        <div class="step s2"></div>
-        <div class="step s3"></div>
-        <div class="foot-stumps">
-          <span class="stump"></span><span class="stump"></span><span class="stump"></span>
-          <span class="stump"></span><span class="stump"></span><span class="stump"></span>
-          <span class="stump"></span><span class="stump"></span>
-        </div>
-      </div>
-
-      <div class="foot-body">
-        <div class="wrap">
-          <div class="foot-crown">
-            <div class="foot-mark">BYU</div>
-            <p class="foot-motto">Atelier de développement · Paris</p>
-          </div>
-
-          <div class="meander" style="opacity:.3;margin:clamp(1.2rem,3vh,2rem) 0"></div>
-
-          <div class="foot-grid">
-            <section class="foot-col">
-              <h4>L'atelier</h4>
-              <ul>
-                <li>BYU — développement sur-mesure</li>
-                <li>14 rue des Artisans, 75011 Paris</li>
-                <li>SIRET 000 000 000 00000</li>
-              </ul>
-            </section>
-            <section class="foot-col">
-              <h4>Les trois ordres</h4>
-              <ul>
-                <li><a href="#act2">Site vitrine — dès 1 490 €</a></li>
-                <li><a href="#act2">Boutique en ligne — dès 2 990 €</a></li>
-                <li><a href="#act2">Outil métier — sur devis</a></li>
-                <li><a href="#act3">Entretien &amp; hébergement</a></li>
-              </ul>
-            </section>
-            <section class="foot-col">
-              <h4>Nous joindre</h4>
-              <ul>
-                <li><a href="#act5">bonjour@byu.fr</a></li>
-                <li><a href="#act5">01 84 00 00 00</a></li>
-                <li>Du lundi au samedi, 9h–19h</li>
-                <li>Réponse sous 24 h ouvrées</li>
-              </ul>
-            </section>
-            <section class="foot-col">
-              <h4>Nos repères</h4>
-              <ul class="tenets">
-                <li>Devis ferme, prix annoncé</li>
-                <li>Date de livraison contractuelle</li>
-                <li>Code et accès vous appartiennent</li>
-              </ul>
-            </section>
-          </div>
-
-          <div class="foot-legal">
-            <span>© 2026 BYU · Tous droits réservés</span>
-            <span><a href="#act1">Mentions légales</a> · <a href="#act1">Confidentialité</a></span>
-          </div>
+        <div class="foot-legal">
+          <span>© 2026 BYU · Tous droits réservés</span>
+          <span>Mentions légales · Confidentialité</span>
         </div>
       </div>
     </footer>
 
-    <div class="thread" aria-hidden="true">
-      <i class="thread-trail"></i>
-      <i class="thread-core">
-        <svg class="tear" viewBox="0 0 100 140" preserveAspectRatio="xMidYMid meet">
-          <defs>
-            <radialGradient id="tearLens" cx="42%" cy="72%" r="62%">
-              <stop offset="0%" stop-color="#F2FAFF" stop-opacity=".16"></stop>
-              <stop offset="52%" stop-color="#BFD8EE" stop-opacity=".38"></stop>
-              <stop offset="86%" stop-color="#6E90B4" stop-opacity=".72"></stop>
-              <stop offset="100%" stop-color="#3D5B7C" stop-opacity=".9"></stop>
-            </radialGradient>
-            <linearGradient id="tearBody" x1="18%" y1="6%" x2="86%" y2="96%">
-              <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".82"></stop>
-              <stop offset="40%" stop-color="#DCEDFC" stop-opacity=".5"></stop>
-              <stop offset="100%" stop-color="#9FC0DE" stop-opacity=".62"></stop>
-            </linearGradient>
-            <radialGradient id="tearCaustic" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".95"></stop>
-              <stop offset="60%" stop-color="#EAF6FF" stop-opacity=".42"></stop>
-              <stop offset="100%" stop-color="#EAF6FF" stop-opacity="0"></stop>
-            </radialGradient>
-            <linearGradient id="tearSpec" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".98"></stop>
-              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"></stop>
-            </linearGradient>
-            <clipPath id="tearClip">
-              <path d="M50 5 C52 33 87 65 87 95 A37 37 0 0 1 13 95 C13 65 48 33 50 5 Z"></path>
-            </clipPath>
-          </defs>
-          <g class="tear-shape">
-            <path class="tear-fill" d="M50 5 C52 33 87 65 87 95 A37 37 0 0 1 13 95 C13 65 48 33 50 5 Z" fill="url(#tearBody)"></path>
-            <path class="tear-lens" d="M50 5 C52 33 87 65 87 95 A37 37 0 0 1 13 95 C13 65 48 33 50 5 Z" fill="url(#tearLens)"></path>
-            <g clip-path="url(#tearClip)">
-              <ellipse class="tear-caustic" cx="52" cy="108" rx="26" ry="15" fill="url(#tearCaustic)"></ellipse>
-              <ellipse class="tear-spec" cx="34" cy="86" rx="11" ry="17" fill="url(#tearSpec)" transform="rotate(-22 34 86)"></ellipse>
-              <ellipse class="tear-spec2" cx="44" cy="46" rx="3.4" ry="8" fill="#FFFFFF" opacity=".72" transform="rotate(-12 44 46)"></ellipse>
-              <path class="tear-rim" d="M20 104 A34 34 0 0 0 80 104" fill="none" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="3.2"></path>
-            </g>
-            <path class="tear-edge" d="M50 5 C52 33 87 65 87 95 A37 37 0 0 1 13 95 C13 65 48 33 50 5 Z" fill="none" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="1.4"></path>
-          </g>
-        </svg>
-      </i>
-    </div>
     <script is:inline src="/site/scroll.js"></script>
   </body>
 </html>
