@@ -134,7 +134,8 @@ img{display:block;max-width:100%}
 /* cadre façon musée */
 .frame{position:relative;width:100%;padding:clamp(9px,1.2vw,18px);border-radius:3px;
   background:linear-gradient(135deg,#E9E2D4,#C7BEAA 46%,#EEE8DB);
-  box-shadow:0 clamp(16px,3.4vw,48px) clamp(30px,7vw,82px) rgba(10,9,7,.5),0 2px 8px rgba(10,9,7,.4),inset 0 0 0 1px rgba(255,255,255,.4)}
+  box-shadow:0 clamp(16px,3.4vw,48px) clamp(30px,7vw,82px) rgba(10,9,7,.5),0 2px 8px rgba(10,9,7,.4),inset 0 0 0 1px rgba(255,255,255,.4);
+  transform-style:preserve-3d;backface-visibility:hidden;will-change:transform,opacity;transition:opacity .4s ease}
 .frame::after{content:"";position:absolute;inset:clamp(9px,1.2vw,18px);border:1px solid rgba(201,162,39,.55);pointer-events:none;z-index:3}
 .frame .canvas{position:relative;overflow:hidden;background:#0E0B08}
 .frame .canvas img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;filter:saturate(1.03) contrast(1.03)}
@@ -209,6 +210,40 @@ footer{background:var(--basalt);padding:0}
 /* ── reveal utility ──────────────────────────────── */
 [data-rise]{opacity:0;transform:translateY(clamp(18px,3vw,42px));transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
 [data-rise].on{opacity:1;transform:none}
+
+/* ════════════════════════════════════════════════════
+   ACTE IV · LA GALERIE · créations (maquettes 3D)
+   ════════════════════════════════════════════════════ */
+.creations{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.1rem,3vw,2.6rem);width:min(1200px,94vw);perspective:1500px;perspective-origin:50% 40%}
+.creation{transform-style:preserve-3d;will-change:transform;display:grid;gap:.7rem}
+.creation-cap{text-align:center}
+.creation-cap h3{font-family:var(--display);font-size:clamp(1rem,1.8vw,1.25rem);text-transform:uppercase;letter-spacing:.03em}
+.creation-cap p{font-family:var(--mono);font-size:clamp(9px,1.1vw,11px);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-top:.2rem}
+.creation-cap .tag-live{color:var(--terra)}
+
+/* fenêtre navigateur */
+.browser{border-radius:8px;overflow:hidden;background:#0E0B08;box-shadow:0 clamp(14px,3vw,40px) clamp(24px,6vw,66px) rgba(10,9,7,.55),0 2px 6px rgba(10,9,7,.4),inset 0 0 0 1px rgba(255,255,255,.08)}
+.chrome{display:flex;align-items:center;gap:.4rem;padding:.5rem .7rem;background:linear-gradient(180deg,#2A2620,#1C1915)}
+.chrome .dot{width:9px;height:9px;border-radius:50%;background:#5a5347}
+.chrome .dot:nth-child(1){background:#c9564b}.chrome .dot:nth-child(2){background:#d8a83a}.chrome .dot:nth-child(3){background:#5fa572}
+.chrome .url{flex:1;margin-left:.5rem;font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:rgba(242,239,233,.5);background:rgba(0,0,0,.3);border-radius:20px;padding:.28em .8em;font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* mini-site rendu en CSS */
+.screen{--c1:#222;--c2:#000;--ac:#fff;position:relative;aspect-ratio:16/10;overflow:hidden;background:linear-gradient(160deg,var(--c1),var(--c2));color:#fff;display:grid;grid-template-rows:auto 1fr auto;padding:0;font-family:var(--body)}
+.screen .m-nav{display:flex;align-items:center;justify-content:space-between;padding:.5rem .7rem;font-size:8px;letter-spacing:.05em}
+.screen .m-nav b{font-family:var(--display);font-size:9px;letter-spacing:.08em;text-transform:uppercase}
+.screen .m-nav span{background:var(--ac);color:#111;border-radius:20px;padding:.25em .6em;font-weight:600}
+.screen .m-hero{display:grid;align-content:center;justify-items:start;gap:.4rem;padding:0 .8rem}
+.screen .m-h{font-family:var(--display);font-weight:700;font-size:clamp(11px,2.2vw,17px);line-height:1.05;text-transform:uppercase;max-width:80%}
+.screen .m-btn{background:var(--ac);color:#111;font-size:8px;font-weight:700;border-radius:4px;padding:.4em .7em;letter-spacing:.04em}
+.screen .m-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:.35rem;padding:.6rem .7rem}
+.screen .m-cards i{height:clamp(14px,3vw,26px);border-radius:3px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.12)}
+.screen.artisan{--c1:#ea580c;--c2:#1c1917;--ac:#f59e0b}
+.screen.cabinet{--c1:#24324f;--c2:#0f172a;--ac:#c2a27a}
+.screen.boulangerie{--c1:#b45309;--c2:#3b2412;--ac:#fbbf24}
+.screen.garage{--c1:#1e3a5f;--c2:#0b1a2b;--ac:#38bdf8}
+.screen.resto{--c1:#14532d;--c2:#052e16;--ac:#eab308}
+.screen.fleuriste{--c1:#9d174d;--c2:#3b0a24;--ac:#fb7185}
 
 /* ── responsive ──────────────────────────────────── */
 @media (max-width:860px){

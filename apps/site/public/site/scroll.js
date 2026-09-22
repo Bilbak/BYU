@@ -11,6 +11,7 @@
   const $$ = (s) => Array.from(document.querySelectorAll(s));
   const vw = () => window.innerWidth;
   const vh = () => window.innerHeight;
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function prog(el) {
     const r = el.getBoundingClientRect();
@@ -154,6 +155,31 @@
 
     // ── la larme traverse le musée ─────────────────────
     driveThread();
+
+    // ── 3D · les cadres pivotent vers le visiteur au centre ──
+    if (!reduce) {
+      const H = vh(), W = vw();
+      $$('.frame').forEach((f) => {
+        const r = f.getBoundingClientRect();
+        if (r.bottom < -220 || r.top > H + 220) return; // hors champ : on saute
+        const cy = (r.top + r.height / 2) / H - 0.5; // -.5 (haut) → +.5 (bas)
+        const rx = clamp(-cy, -0.5, 0.5) * 20;
+        const ry = clamp(cy, -0.5, 0.5) * 4;
+        const tz = -Math.abs(cy) * 150;
+        const sc = lerp(1, 0.9, clamp((Math.abs(cy) - 0.05) / 0.5));
+        f.style.transform = `perspective(1300px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateZ(${tz.toFixed(0)}px) scale(${sc.toFixed(3)})`;
+        f.style.opacity = String(lerp(1, 0.45, clamp((Math.abs(cy) - 0.32) / 0.35)).toFixed(3));
+      });
+      // ── créations : éventail 3D selon la position horizontale ──
+      $$('.creation').forEach((c) => {
+        const r = c.getBoundingClientRect();
+        if (r.bottom < -220 || r.top > H + 220) return;
+        const cx = (r.left + r.width / 2) / W - 0.5;
+        const ry = clamp(cx, -0.6, 0.6) * -30;
+        const tz = -Math.abs(cx) * 150;
+        c.style.transform = `perspective(1200px) rotateY(${ry.toFixed(2)}deg) translateZ(${tz.toFixed(0)}px)`;
+      });
+    }
 
     // ── rideau (transition hero → acte I) ──────────────
     curtains.forEach((c) => {
