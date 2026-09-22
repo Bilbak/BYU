@@ -252,11 +252,13 @@
       heroTitle.style.opacity = String(1 - tOut);
       heroTitle.style.filter = `blur(${tOut * 10}px)`;
 
-      // 2. les piliers s'ouvrent comme des portes (charnière sur le bord)
-      const open = ease(clamp((p - .05) / .57));
-      if (pilL) pilL.style.transform = `translate3d(${-open * 48}%,0,0) rotateY(${open * 62}deg)`;
-      if (pilR) pilR.style.transform = `translate3d(${open * 48}%,0,0) rotateY(${-open * 62}deg)`;
-      if (architrave) architrave.style.transform = `translate3d(0,${-open * 100}%,0)`;
+      // 2. les piliers s'élèvent du sol (bas → haut), puis se retirent par le haut
+      const rise = ease(clamp(p / .22));           // montée depuis le sol
+      const exit = ease(clamp((p - .5) / .42));    // sortie vers le haut
+      const pilY = lerp(116, 0, rise) - exit * 150;
+      if (pilL) pilL.style.transform = `translate3d(0,${pilY}%,0)`;
+      if (pilR) pilR.style.transform = `translate3d(0,${pilY}%,0)`;
+      if (architrave) architrave.style.transform = `translate3d(0,${-exit * 120}%,0)`;
 
       // 3. la fresque pivote comme un panneau physique pendant que la
       //    caméra pousse et bascule sur Adam — c'est la rotation qui donne
