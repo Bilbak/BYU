@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#0f172a" />
+  <rect x="60" y="60" width="1080" height="510" rx="24" fill="#2563eb" />
+  <text x="600" y="330" font-family="system-ui, sans-serif" font-size="72" font-weight="700"
+        text-anchor="middle" fill="#ffffff">Exemple Client</text>
+  <text x="600" y="410" font-family="system-ui, sans-serif" font-size="36"
+        text-anchor="middle" fill="#e2e8f0">Votre partenaire de confiance</text>
+</svg>

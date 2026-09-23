@@ -1,0 +1,254 @@
+---
+import DemoLayout from '@layouts/DemoLayout.astro';
+import type { DemoTheme } from '@lib/theme';
+
+// Charte du template « cabinet de conseil » — éditorial, premium, calme.
+const theme: DemoTheme = {
+  primary: '#1f2b46',
+  primaryContrast: '#ffffff',
+  secondary: '#0f172a',
+  accent: '#b08968',
+  background: '#ffffff',
+  surface: '#f7f6f3',
+  foreground: '#1a1a2e',
+  muted: '#5b6472',
+  border: '#e8e6e1',
+  fontSans: "'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+  fontHeading: "Georgia, 'Times New Roman', 'Iowan Old Style', serif",
+  radius: '0.5rem',
+};
+
+const nav = [
+  { label: 'Expertises', href: '#expertises' },
+  { label: 'Approche', href: '#approche' },
+  { label: 'Équipe', href: '#equipe' },
+  { label: 'Regards', href: '#insights' },
+];
+
+const expertises = [
+  {
+    k: 'Stratégie',
+    title: 'Stratégie & croissance',
+    desc: 'Diagnostic, plan de croissance et priorisation. Nous transformons l’ambition en trajectoire mesurable.',
+  },
+  {
+    k: 'Organisation',
+    title: 'Transformation & organisation',
+    desc: 'Refonte des processus et conduite du changement, au plus près de vos équipes.',
+  },
+  {
+    k: 'Finance',
+    title: 'Performance financière',
+    desc: 'Pilotage, rentabilité et préparation aux opérations de croissance externe.',
+  },
+];
+
+const stats = [
+  { v: '18 ans', l: "d'accompagnement" },
+  { v: '120+', l: 'missions menées' },
+  { v: '9/10', l: 'clients nous recommandent' },
+];
+
+const team = [
+  { name: 'Hélène Marchand', role: 'Associée fondatrice', init: 'HM', grad: 'from-slate-700 to-slate-900' },
+  { name: 'Antoine Vasseur', role: 'Associé — Stratégie', init: 'AV', grad: 'from-stone-600 to-stone-800' },
+  { name: 'Nadia Belkacem', role: 'Directrice — Transformation', init: 'NB', grad: 'from-neutral-600 to-neutral-900' },
+  { name: 'Marc Ellouze', role: 'Directeur — Finance', init: 'ME', grad: 'from-zinc-600 to-zinc-900' },
+];
+
+const insights = [
+  { cat: 'Stratégie', title: 'Croissance : pourquoi la clarté bat la vitesse', read: '6 min' },
+  { cat: 'Transformation', title: 'Conduire le changement sans épuiser ses équipes', read: '8 min' },
+  { cat: 'Finance', title: 'Préparer une levée : les 5 chantiers à anticiper', read: '5 min' },
+];
+---
+
+<DemoLayout
+  theme={theme}
+  title="Meridian Conseil — Stratégie & Transformation (démo BYU)"
+  description="Démo de site vitrine pour cabinet de conseil, réalisée avec la base BYU."
+>
+  <!-- ===================== HEADER ===================== -->
+  <header class="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur">
+    <div class="wrap flex h-20 items-center justify-between">
+      <a href="#top" class="font-heading text-xl font-semibold tracking-tight text-primary no-underline">
+        Meridian<span class="text-accent">.</span>
+      </a>
+      <nav class="hidden items-center gap-10 md:flex" aria-label="Navigation">
+        {nav.map((i) => (
+          <a href={i.href} class="text-sm text-muted no-underline transition hover:text-foreground">{i.label}</a>
+        ))}
+      </nav>
+      <a href="#contact" class="hidden rounded border border-primary px-5 py-2 text-sm font-medium text-primary no-underline transition hover:bg-primary hover:text-primary-contrast sm:inline-block">
+        Prendre rendez-vous
+      </a>
+    </div>
+  </header>
+
+  <!-- ===================== HERO ===================== -->
+  <section id="top" class="bg-surface">
+    <div class="wrap grid gap-16 py-24 md:grid-cols-12 md:items-center md:py-32">
+      <div class="md:col-span-7">
+        <p class="mb-6 text-sm uppercase tracking-[0.25em] text-accent">Cabinet de conseil indépendant</p>
+        <h1 class="font-heading text-5xl font-semibold leading-[1.05] text-primary sm:text-6xl lg:text-7xl">
+          Des décisions plus claires,<br /><em class="text-accent">des résultats durables.</em>
+        </h1>
+        <p class="mt-8 max-w-xl text-lg leading-relaxed text-muted">
+          Nous accompagnons dirigeants et PME dans leurs moments décisifs : croissance,
+          transformation, performance. Avec rigueur, discrétion et engagement sur les résultats.
+        </p>
+        <div class="mt-10 flex flex-wrap items-center gap-6">
+          <a href="#contact" class="rounded bg-primary px-7 py-3.5 font-medium text-primary-contrast no-underline transition hover:bg-secondary">
+            Échanger avec nous
+          </a>
+          <a href="#approche" class="text-sm font-medium text-primary underline decoration-accent underline-offset-4">
+            Découvrir notre approche
+          </a>
+        </div>
+      </div>
+      <div class="md:col-span-5">
+        <div class="relative">
+          <div class="aspect-[4/5] rounded bg-gradient-to-br from-slate-700 to-slate-950 shadow-2xl"></div>
+          <div class="absolute -left-6 bottom-10 max-w-[15rem] rounded bg-background p-6 shadow-xl ring-1 ring-border">
+            <p class="font-heading text-4xl font-semibold text-primary">+32%</p>
+            <p class="mt-1 text-sm text-muted">de marge moyenne gagnée sur nos missions de performance.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== LOGOS ===================== -->
+  <section class="border-y border-border">
+    <div class="wrap flex flex-wrap items-center justify-center gap-x-12 gap-y-4 py-8 text-sm font-medium uppercase tracking-widest text-muted/70">
+      <span>Groupe Aurea</span><span>Delfino</span><span>Maison Verly</span><span>Kova Industries</span><span>Atlas & Fils</span>
+    </div>
+  </section>
+
+  <!-- ===================== EXPERTISES ===================== -->
+  <section id="expertises" class="wrap py-24">
+    <div class="reveal grid gap-6 md:grid-cols-12 md:items-end">
+      <h2 class="font-heading text-4xl font-semibold text-primary md:col-span-7 sm:text-5xl">
+        Trois expertises, une exigence
+      </h2>
+      <p class="text-lg text-muted md:col-span-5">Des interventions ciblées, menées par des associés seniors — jamais déléguées à des juniors sans encadrement.</p>
+    </div>
+    <div class="mt-16 grid gap-px overflow-hidden rounded border border-border bg-border md:grid-cols-3">
+      {expertises.map((e) => (
+        <article class="reveal group bg-background p-10 transition hover:bg-surface">
+          <p class="text-xs uppercase tracking-[0.2em] text-accent">{e.k}</p>
+          <h3 class="mt-4 font-heading text-2xl font-semibold text-primary">{e.title}</h3>
+          <p class="mt-4 leading-relaxed text-muted">{e.desc}</p>
+          <span class="mt-6 inline-block text-sm font-medium text-primary opacity-0 transition group-hover:opacity-100">Explorer →</span>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- ===================== APPROCHE ===================== -->
+  <section id="approche" class="bg-primary py-24 text-primary-contrast">
+    <div class="wrap grid gap-16 md:grid-cols-2 md:items-center">
+      <div class="reveal">
+        <p class="text-sm uppercase tracking-[0.25em] text-accent">Notre approche</p>
+        <h2 class="mt-5 font-heading text-4xl font-semibold leading-tight sm:text-5xl">
+          Nous n’écrivons pas des rapports.<br />Nous produisons des résultats.
+        </h2>
+        <p class="mt-6 max-w-md leading-relaxed text-primary-contrast/70">
+          Chaque mission part d’un objectif chiffré et se termine par un impact mesuré. Nous restons
+          à vos côtés jusqu’à ce que les résultats soient là.
+        </p>
+      </div>
+      <dl class="reveal grid grid-cols-3 gap-8 border-l border-white/15 pl-10">
+        {stats.map((s) => (
+          <div>
+            <dt class="font-heading text-4xl font-semibold sm:text-5xl">{s.v}</dt>
+            <dd class="mt-2 text-sm text-primary-contrast/60">{s.l}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- ===================== ÉQUIPE ===================== -->
+  <section id="equipe" class="wrap py-24">
+    <div class="reveal max-w-2xl">
+      <p class="text-sm uppercase tracking-[0.25em] text-accent">L’équipe</p>
+      <h2 class="mt-5 font-heading text-4xl font-semibold text-primary sm:text-5xl">Des associés engagés</h2>
+    </div>
+    <div class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {team.map((m) => (
+        <figure class="reveal">
+          <div class={`grid aspect-square place-items-center rounded bg-gradient-to-br ${m.grad} font-heading text-4xl font-semibold text-white/90`}>
+            {m.init}
+          </div>
+          <figcaption class="mt-4">
+            <p class="font-semibold text-primary">{m.name}</p>
+            <p class="text-sm text-muted">{m.role}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <!-- ===================== INSIGHTS ===================== -->
+  <section id="insights" class="bg-surface py-24">
+    <div class="wrap">
+      <div class="reveal flex flex-wrap items-end justify-between gap-4">
+        <h2 class="font-heading text-4xl font-semibold text-primary sm:text-5xl">Regards & analyses</h2>
+        <a href="#contact" class="text-sm font-medium text-primary underline decoration-accent underline-offset-4">Tous nos articles</a>
+      </div>
+      <div class="mt-14 grid gap-8 md:grid-cols-3">
+        {insights.map((p) => (
+          <article class="reveal group cursor-pointer">
+            <div class="aspect-[16/10] rounded bg-gradient-to-br from-stone-300 to-stone-500 transition group-hover:opacity-90"></div>
+            <p class="mt-5 text-xs uppercase tracking-[0.2em] text-accent">{p.cat} · {p.read}</p>
+            <h3 class="mt-2 font-heading text-xl font-semibold leading-snug text-primary group-hover:underline decoration-accent underline-offset-4">
+              {p.title}
+            </h3>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT ===================== -->
+  <section id="contact" class="wrap py-24">
+    <div class="reveal grid gap-16 rounded-lg border border-border bg-background p-10 md:grid-cols-2 md:p-16">
+      <div>
+        <h2 class="font-heading text-4xl font-semibold text-primary sm:text-5xl">Prenons rendez-vous</h2>
+        <p class="mt-5 max-w-md leading-relaxed text-muted">
+          Un premier échange de 30 minutes, confidentiel et sans engagement, pour cerner vos enjeux.
+        </p>
+        <ul class="mt-8 space-y-2 text-muted">
+          <li>✉️ contact@meridian-conseil.fr</li>
+          <li>📞 01 84 00 00 00</li>
+          <li>📍 12 avenue de l’Opéra, 75001 Paris</li>
+        </ul>
+      </div>
+      <form class="grid gap-4">
+        <label class="text-sm font-medium text-primary">Nom & fonction
+          <input type="text" required class="mt-1 w-full rounded border border-border px-4 py-3 font-normal" />
+        </label>
+        <label class="text-sm font-medium text-primary">E-mail professionnel
+          <input type="email" required class="mt-1 w-full rounded border border-border px-4 py-3 font-normal" />
+        </label>
+        <label class="text-sm font-medium text-primary">Votre enjeu
+          <textarea rows="4" class="mt-1 w-full rounded border border-border px-4 py-3 font-normal"></textarea>
+        </label>
+        <button type="button" class="rounded bg-primary py-3.5 font-medium text-primary-contrast transition hover:bg-accent">
+          Demander un échange
+        </button>
+        <p class="text-center text-xs text-muted">Démo — formulaire non connecté.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="border-t border-border py-12">
+    <div class="wrap flex flex-col items-center justify-between gap-4 text-sm text-muted sm:flex-row">
+      <p class="font-heading text-lg font-semibold text-primary">Meridian<span class="text-accent">.</span></p>
+      <p>Démo réalisée avec la base <span class="font-semibold text-foreground">BYU</span> — contenu fictif.</p>
+      <a href="/" class="text-muted no-underline hover:text-foreground">← Tous les templates</a>
+    </div>
+  </footer>
+</DemoLayout>

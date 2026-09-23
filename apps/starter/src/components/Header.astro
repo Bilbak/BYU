@@ -1,0 +1,92 @@
+---
+import { site } from '@config/site';
+
+const currentPath = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === '/' ? currentPath === '/' : currentPath.startsWith(href);
+---
+
+<header class="border-b border-border bg-background">
+  <nav
+    class="container-content flex items-center justify-between py-4"
+    aria-label="Navigation principale"
+  >
+    <a
+      href="/"
+      class="text-lg font-bold text-foreground no-underline"
+      aria-label={`${site.name} — accueil`}
+    >
+      {site.name}
+    </a>
+
+    <!-- Menu bureau -->
+    <ul class="hidden items-center gap-6 md:flex">
+      {
+        site.nav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="text-sm font-medium text-foreground no-underline hover:text-primary"
+              aria-current={isActive(item.href) ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <!-- Bouton menu mobile -->
+    <button
+      id="menu-toggle"
+      type="button"
+      class="inline-flex items-center justify-center rounded p-2 text-foreground md:hidden"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <span class="sr-only">Ouvrir le menu</span>
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <line x1="4" y1="6" x2="20" y2="6"></line>
+        <line x1="4" y1="12" x2="20" y2="12"></line>
+        <line x1="4" y1="18" x2="20" y2="18"></line>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Menu mobile -->
+  <ul id="mobile-menu" class="container-content hidden flex-col gap-1 pb-4 md:hidden">
+    {
+      site.nav.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            class="block rounded px-2 py-2 text-sm font-medium text-foreground no-underline hover:bg-surface"
+            aria-current={isActive(item.href) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</header>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  if (toggle && menu) {
+    toggle.addEventListener('click', () => {
+      const open = menu.classList.toggle('hidden') === false;
+      menu.classList.toggle('flex', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+  }
+</script>

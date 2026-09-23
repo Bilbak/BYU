@@ -1,0 +1,45 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+
+const services = [
+  {
+    title: 'Service 1',
+    description: 'Description détaillée du service, bénéfices pour le client et déroulé.',
+  },
+  {
+    title: 'Service 2',
+    description: 'Description détaillée du service, bénéfices pour le client et déroulé.',
+  },
+  {
+    title: 'Service 3',
+    description: 'Description détaillée du service, bénéfices pour le client et déroulé.',
+  },
+  {
+    title: 'Service 4',
+    description: 'Description détaillée du service, bénéfices pour le client et déroulé.',
+  },
+];
+---
+
+<BaseLayout
+  title="Services"
+  description="Découvrez l’ensemble de nos services et notre accompagnement."
+>
+  <section class="container-content py-16">
+    <h1 class="text-4xl font-bold">Nos services</h1>
+    <p class="mt-4 max-w-2xl text-lg text-muted">
+      Présentez ici votre offre. Chaque bloc peut être détaillé selon les besoins du client.
+    </p>
+
+    <div class="mt-10 grid gap-6 sm:grid-cols-2">
+      {
+        services.map((s) => (
+          <article class="rounded-lg border border-border bg-surface p-6">
+            <h2 class="text-2xl font-semibold">{s.title}</h2>
+            <p class="mt-2 text-muted">{s.description}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

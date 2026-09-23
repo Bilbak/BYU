@@ -1,0 +1,8 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# Autorise les scripts de build pour ces dépendances (esbuild via Astro, sharp pour les images).
+allowBuilds:
+  esbuild: true
+  sharp: true

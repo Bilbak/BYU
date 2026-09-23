@@ -1,0 +1,13 @@
+{
+  "name": "@byu/config-tailwind",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./preset.js",
+  "exports": {
+    ".": "./preset.js"
+  },
+  "peerDependencies": {
+    "tailwindcss": "^3.4.0"
+  }
+}

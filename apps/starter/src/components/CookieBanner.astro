@@ -1,0 +1,91 @@
+---
+/**
+ * Bandeau de consentement RGPD.
+ * Principe : AUCUN traceur n'est chargé avant un consentement explicite.
+ * L'analytics (si PUBLIC_ANALYTICS_DOMAIN est défini) n'est injecté qu'après « Accepter ».
+ * Le choix est mémorisé dans localStorage (pas de cookie tiers).
+ *
+ * Le domaine analytics est passé au script client via un attribut data-* (et non
+ * via un script inline), ce qui permet de conserver une CSP stricte `script-src 'self'`.
+ */
+const analyticsDomain = import.meta.env.PUBLIC_ANALYTICS_DOMAIN ?? '';
+---
+
+<div
+  id="cookie-banner"
+  data-analytics-domain={analyticsDomain}
+  class="fixed inset-x-0 bottom-0 z-50 hidden border-t border-border bg-surface p-4 shadow-lg"
+  role="dialog"
+  aria-live="polite"
+  aria-label="Consentement aux cookies"
+>
+  <div class="container-content flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <p class="text-sm text-muted">
+      Nous utilisons des mesures d’audience anonymes pour améliorer le site. Aucun traceur n’est
+      activé sans votre accord. Consultez notre
+      <a href="/confidentialite" class="underline">politique de confidentialité</a>.
+    </p>
+    <div class="flex shrink-0 gap-2">
+      <button
+        id="cookie-refuse"
+        type="button"
+        class="rounded border border-border bg-background px-4 py-2 text-sm font-medium text-foreground hover:bg-surface"
+      >
+        Refuser
+      </button>
+      <button
+        id="cookie-accept"
+        type="button"
+        class="rounded bg-primary px-4 py-2 text-sm font-medium text-primary-contrast hover:opacity-90"
+      >
+        Accepter
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const KEY = 'byu-cookie-consent';
+  const banner = document.getElementById('cookie-banner');
+
+  if (banner) {
+    const analyticsDomain = banner.dataset.analyticsDomain ?? '';
+
+    const loadAnalytics = () => {
+      if (!analyticsDomain || document.getElementById('byu-analytics')) return;
+      const s = document.createElement('script');
+      s.id = 'byu-analytics';
+      s.defer = true;
+      s.dataset.domain = analyticsDomain;
+      // Plausible : mesure d'audience sans cookie. À adapter si autre outil.
+      s.src = 'https://plausible.io/js/script.js';
+      document.head.appendChild(s);
+    };
+
+    let choice: string | null = null;
+    try {
+      choice = localStorage.getItem(KEY);
+    } catch {
+      choice = 'refused'; // localStorage indisponible : on ne trace pas.
+    }
+
+    if (choice === 'accepted') {
+      loadAnalytics();
+    } else if (choice !== 'refused') {
+      banner.classList.remove('hidden');
+    }
+
+    const decide = (value: 'accepted' | 'refused') => {
+      try {
+        localStorage.setItem(KEY, value);
+      } catch {
+        /* ignore */
+      }
+      banner.classList.add('hidden');
+      if (value === 'accepted') loadAnalytics();
+    };
+
+    document.getElementById('cookie-accept')?.addEventListener('click', () => decide('accepted'));
+    document.getElementById('cookie-refuse')?.addEventListener('click', () => decide('refused'));
+  }
+</script>

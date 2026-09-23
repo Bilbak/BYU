@@ -1,0 +1,86 @@
+---
+import DemoLayout from '@layouts/DemoLayout.astro';
+import type { DemoTheme } from '@lib/theme';
+
+// Charte neutre de la galerie (indépendante des templates présentés).
+const theme: DemoTheme = {
+  primary: '#111827',
+  primaryContrast: '#ffffff',
+  secondary: '#000000',
+  accent: '#6366f1',
+  background: '#0b0d12',
+  surface: '#12151c',
+  foreground: '#e5e7eb',
+  muted: '#9ca3af',
+  border: '#232833',
+  fontSans: "'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+  fontHeading: "'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+  radius: '0.75rem',
+};
+
+const templates = [
+  {
+    href: '/artisan',
+    name: 'Artisan / BTP',
+    tagline: 'Atelier Lefèvre',
+    desc: 'Site vitrine pour maçon, artisan ou entreprise du bâtiment. Robuste, orienté devis.',
+    grad: 'from-orange-500 to-stone-900',
+    tags: ['Industriel', 'Devis', 'Réalisations'],
+  },
+  {
+    href: '/cabinet',
+    name: 'Cabinet de conseil',
+    tagline: 'Meridian Conseil',
+    desc: 'Site vitrine premium pour cabinet, profession libérale ou service B2B. Éditorial et sobre.',
+    grad: 'from-slate-500 to-slate-900',
+    tags: ['Éditorial', 'Premium', 'Prise de RDV'],
+  },
+];
+---
+
+<DemoLayout theme={theme} title="BYU — Galerie de templates" description="Exemples de sites vitrines réalisables avec la base BYU.">
+  <main class="wrap py-20 md:py-28">
+    <header class="reveal max-w-3xl">
+      <p class="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs font-semibold uppercase tracking-widest text-accent">
+        <span class="h-1.5 w-1.5 rounded-full bg-accent"></span> Démos BYU
+      </p>
+      <h1 class="mt-5 text-5xl font-extrabold leading-tight sm:text-6xl">
+        Des sites qui ressemblent à <span class="text-accent">vos clients</span>.
+      </h1>
+      <p class="mt-5 text-lg text-muted">
+        Chaque template est construit sur la même base technique (rapide, sécurisée, optimisée SEO)
+        mais avec une identité visuelle propre. Cliquez pour explorer.
+      </p>
+    </header>
+
+    <div class="mt-16 grid gap-8 md:grid-cols-2">
+      {
+        templates.map((t) => (
+          <a href={t.href} class="reveal group block overflow-hidden rounded-xl border border-border bg-surface no-underline transition hover:border-accent">
+            <div class={`relative aspect-[16/10] bg-gradient-to-br ${t.grad}`}>
+              <div class="absolute inset-0 bg-black/20 transition group-hover:bg-black/5" />
+              <span class="absolute bottom-4 left-5 font-heading text-2xl font-bold text-white drop-shadow">{t.tagline}</span>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between">
+                <h2 class="text-xl font-bold text-foreground">{t.name}</h2>
+                <span class="text-accent transition group-hover:translate-x-1">→</span>
+              </div>
+              <p class="mt-2 text-sm text-muted">{t.desc}</p>
+              <div class="mt-4 flex flex-wrap gap-2">
+                {t.tags.map((tag) => (
+                  <span class="rounded-full border border-border px-2.5 py-0.5 text-xs text-muted">{tag}</span>
+                ))}
+              </div>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+
+    <p class="reveal mt-16 text-sm text-muted">
+      Contenus et marques fictifs. Base technique : Astro + Tailwind, en-têtes de sécurité, RGPD,
+      objectif Lighthouse &gt; 90.
+    </p>
+  </main>
+</DemoLayout>

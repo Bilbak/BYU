@@ -1,0 +1,384 @@
+---
+// Site vitrine de l'agence BYU — expérience cinématique, sombre, très animée.
+// Canvas de particules 3D (tunnel), reveals au scroll, cartes en tilt 3D,
+// galerie de créations en éventail 3D. Styles/moteur servis depuis public/site/.
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>BYU — On code des sites qui vendent</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="BYU — studio de développement web pour commerçants et artisans. Sites vitrines, boutiques en ligne et outils métier. Devis ferme, livraison rapide."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/site/styles.css" />
+  </head>
+  <body class="is-loading">
+    <div id="preloader"><div class="pre-inner"><span class="pre-logo">BYU</span><span class="pre-count">0</span></div></div>
+    <div class="bg"></div>
+    <canvas id="gl"></canvas>
+
+    <nav class="nav">
+      <a href="#top" class="brand"><span class="orb"></span>BYU</a>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#process">Méthode</a>
+        <a href="#works">Créations</a>
+        <a href="#contact" class="btn">Consulter</a>
+      </div>
+    </nav>
+
+    <!-- ══ HERO ══════════════════════════════════════ -->
+    <header id="top" class="hero">
+      <div class="hero-inner">
+        <div class="kicker">Studio de développement · depuis 2026</div>
+        <h1 class="display hero-title">
+          <span class="line">
+            <span class="w" style="animation-delay:.15s">On</span>
+            <span class="w" style="animation-delay:.22s">code</span>
+            <span class="w" style="animation-delay:.29s">des</span>
+            <span class="w" style="animation-delay:.36s">sites</span>
+          </span>
+          <span class="line">
+            <span class="w" style="animation-delay:.44s">qui</span>
+            <span class="w grad" style="animation-delay:.52s">vendent.</span>
+          </span>
+        </h1>
+        <p class="lead hero-sub">
+          Vitrines, boutiques et outils sur-mesure pour commerçants et artisans. Devis ferme, date de
+          livraison, code qui vous appartient.
+        </p>
+        <div class="btn-row">
+          <a href="#contact" class="btn">Démarrer un projet</a>
+          <a href="#works" class="btn btn-ghost">Voir nos créations</a>
+        </div>
+      </div>
+      <div class="scroll-cue"><span>Scroll</span><span class="rail"></span></div>
+    </header>
+
+    <!-- ══ STATEMENT ═════════════════════════════════ -->
+    <section class="section wrap">
+      <p class="statement">
+        <span class="g">Vous</span> <span class="g">tenez</span> <span class="g">un</span>
+        <span class="g">commerce,</span> <span class="g">pas</span> <span class="g">une</span>
+        <span class="g">agence</span> <span class="g">web.</span>
+        <span class="em">On s'occupe du code —</span> <span class="g">vous,</span>
+        <span class="g">de</span> <span class="g">vos</span> <span class="g">clients.</span>
+      </p>
+    </section>
+
+    <!-- ══ SERVICES ══════════════════════════════════ -->
+    <section id="services" class="section wrap">
+      <div class="section-head" data-rise>
+        <div class="kicker">Ce qu'on construit</div>
+        <h2 class="h2">Trois formules, un prix ferme</h2>
+        <p class="lead">Pas de forfait opaque. Vous savez ce que vous payez et quand c'est livré.</p>
+      </div>
+      <div class="plans">
+        <article class="plan" data-rise>
+          <div class="tier">Formule I</div>
+          <div class="name">Site vitrine</div>
+          <div class="price">1 490 €<small> · livré en 5 j</small></div>
+          <p class="desc">Pour être trouvé et inspirer confiance.</p>
+          <ul>
+            <li>Pages, horaires, contact</li>
+            <li>Référencement local (Google)</li>
+            <li>Mobile, rapide, sécurisé</li>
+          </ul>
+        </article>
+        <article class="plan featured" data-rise>
+          <div class="badge">Le plus demandé</div>
+          <div class="tier">Formule II</div>
+          <div class="name">Boutique en ligne</div>
+          <div class="price">2 990 €<small> · livré en 9 j</small></div>
+          <p class="desc">Vendez en ligne, encaissez, livrez.</p>
+          <ul>
+            <li>Catalogue &amp; paiement</li>
+            <li>Stocks, livraison, click &amp; collect</li>
+            <li>Formation incluse</li>
+          </ul>
+        </article>
+        <article class="plan" data-rise>
+          <div class="tier">Formule III</div>
+          <div class="name">Outil métier</div>
+          <div class="price">Sur devis</div>
+          <p class="desc">Réservations, caisse, planning, clients.</p>
+          <ul>
+            <li>Conçu pour votre métier</li>
+            <li>Tableaux de bord</li>
+            <li>Évolutif dans le temps</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ══ PROCESS ═══════════════════════════════════ -->
+    <section id="process" class="section wrap">
+      <div class="section-head" data-rise>
+        <div class="kicker">La méthode</div>
+        <h2 class="h2">Du premier appel à la mise en ligne</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><div class="body"><h3 class="h3">Le rendez-vous</h3><p>30 minutes, chez vous ou en visio. On cerne votre métier et vos priorités. Sans engagement.</p></div></div>
+        <div class="step"><div class="num">2</div><div class="body"><h3 class="h3">Le devis ferme</h3><p>Une page : ce qui est construit, le prix, la date de livraison. Pas de petites lignes.</p></div></div>
+        <div class="step"><div class="num">3</div><div class="body"><h3 class="h3">L'atelier</h3><p>On dessine, vous validez la maquette, puis on code. Vous suivez l'avancement en direct.</p></div></div>
+        <div class="step"><div class="num">4</div><div class="body"><h3 class="h3">La mise en ligne</h3><p>Domaine, e-mails, fiche Google, hébergement sécurisé. On branche tout et on vous forme.</p></div></div>
+        <div class="step"><div class="num">5</div><div class="body"><h3 class="h3">Le suivi</h3><p>Sauvegardes, correctifs et évolutions au fil de l'eau. On reste joignable.</p></div></div>
+      </div>
+    </section>
+
+    <!-- ══ CRÉATIONS ═════════════════════════════════ -->
+    <section id="works" class="section wrap">
+      <div class="section-head" data-rise>
+        <div class="kicker">La galerie</div>
+        <h2 class="h2">Nos créations</h2>
+        <p class="lead">Chaque site est taillé pour un métier. Quelques pièces de l'atelier.</p>
+      </div>
+      <div class="works">
+        <article class="work">
+          <div class="browser">
+            <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><i class="url">atelier-lefevre.fr</i></div>
+            <div class="screen artisan"><div class="m-nav"><b>Atelier Lefèvre</b><span>Devis</span></div><div class="m-hero"><span class="m-h">On bâtit du solide</span><span class="m-btn">Demander un devis</span></div><div class="m-cards"><i></i><i></i><i></i></div></div>
+          </div>
+          <div class="work-cap"><h3>Atelier Lefèvre</h3><span class="meta"><span class="live">● En ligne</span> · Vitrine</span></div>
+        </article>
+        <article class="work">
+          <div class="browser">
+            <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><i class="url">meridian-conseil.fr</i></div>
+            <div class="screen cabinet"><div class="m-nav"><b>Meridian</b><span>Rendez-vous</span></div><div class="m-hero"><span class="m-h">Décisions claires</span><span class="m-btn">Échanger</span></div><div class="m-cards"><i></i><i></i><i></i></div></div>
+          </div>
+          <div class="work-cap"><h3>Meridian Conseil</h3><span class="meta"><span class="live">● En ligne</span> · Premium</span></div>
+        </article>
+        <article class="work">
+          <div class="browser">
+            <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><i class="url">boulangerie-solon.fr</i></div>
+            <div class="screen boulangerie"><div class="m-nav"><b>Solon</b><span>Commander</span></div><div class="m-hero"><span class="m-h">Le pain du jour</span><span class="m-btn">Click &amp; collect</span></div><div class="m-cards"><i></i><i></i><i></i></div></div>
+          </div>
+          <div class="work-cap"><h3>Boulangerie Solon</h3><span class="meta">Boutique</span></div>
+        </article>
+        <article class="work">
+          <div class="browser">
+            <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><i class="url">garage-helios.fr</i></div>
+            <div class="screen garage"><div class="m-nav"><b>Hélios</b><span>RDV atelier</span></div><div class="m-hero"><span class="m-h">Votre auto, suivie</span><span class="m-btn">Prendre RDV</span></div><div class="m-cards"><i></i><i></i><i></i></div></div>
+          </div>
+          <div class="work-cap"><h3>Garage Hélios</h3><span class="meta">Outil métier</span></div>
+        </article>
+        <article class="work">
+          <div class="browser">
+            <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><i class="url">trattoria-nord.fr</i></div>
+            <div class="screen resto"><div class="m-nav"><b>Trattoria</b><span>Réserver</span></div><div class="m-hero"><span class="m-h">La table du soir</span><span class="m-btn">Réserver</span></div><div class="m-cards"><i></i><i></i><i></i></div></div>
+          </div>
+          <div class="work-cap"><h3>Trattoria Nord</h3><span class="meta">Vitrine + résa</span></div>
+        </article>
+        <article class="work">
+          <div class="browser">
+            <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><i class="url">fleurs-attique.fr</i></div>
+            <div class="screen fleuriste"><div class="m-nav"><b>Attique</b><span>Boutique</span></div><div class="m-hero"><span class="m-h">Fleurs du jour</span><span class="m-btn">Commander</span></div><div class="m-cards"><i></i><i></i><i></i></div></div>
+          </div>
+          <div class="work-cap"><h3>Fleurs d'Attique</h3><span class="meta">Boutique</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ══ STATS ═════════════════════════════════════ -->
+    <section class="section wrap">
+      <div class="stats" data-rise>
+        <div class="stat"><div class="n grad" data-to="64">0</div><div class="l">commerces équipés</div></div>
+        <div class="stat"><div class="n grad" data-to="7.4" data-suffix=" j">0</div><div class="l">du devis à la mise en ligne</div></div>
+        <div class="stat"><div class="n grad" data-to="4.9">0</div><div class="l">note sur 61 avis</div></div>
+        <div class="stat"><div class="n grad" data-to="100" data-suffix=" %">0</div><div class="l">livrés dans les délais</div></div>
+      </div>
+    </section>
+
+    <!-- ══ CTA ═══════════════════════════════════════ -->
+    <section id="contact" class="section wrap">
+      <div class="cta" data-rise>
+        <div class="kicker">On en parle ?</div>
+        <h2 class="h2" style="margin:.6rem 0 .4rem">Dites-nous ce qui vous freine</h2>
+        <p class="lead" style="max-width:46ch;margin-inline:auto">
+          30 minutes, gratuites, sans engagement. Vous repartez avec un avis franc — et un devis clair.
+        </p>
+        <div class="btn-row">
+          <a href="mailto:bonjour@byu.fr" class="btn">Réserver un appel</a>
+          <a href="#works" class="btn btn-ghost">Revoir les créations</a>
+        </div>
+        <p class="phone">bonjour@byu.fr · 01 84 00 00 00 · lun–sam, 9h–19h</p>
+      </div>
+    </section>
+
+    <!-- ══ FOOTER ════════════════════════════════════ -->
+    <footer>
+      <div class="wrap">
+        <div class="foot-grid">
+          <div class="foot-brand">
+            <a href="#top" class="brand"><span class="orb"></span>BYU</a>
+            <p>Studio de développement web sur-mesure pour commerçants et artisans. Paris.</p>
+          </div>
+          <div class="foot-col">
+            <h4>Services</h4>
+            <ul>
+              <li><a href="#services">Site vitrine</a></li>
+              <li><a href="#services">Boutique en ligne</a></li>
+              <li><a href="#services">Outil métier</a></li>
+              <li><a href="#process">Suivi &amp; hébergement</a></li>
+            </ul>
+          </div>
+          <div class="foot-col">
+            <h4>Studio</h4>
+            <ul>
+              <li><a href="#works">Créations</a></li>
+              <li><a href="#process">Méthode</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="foot-col">
+            <h4>Contact</h4>
+            <ul>
+              <li>bonjour@byu.fr</li>
+              <li>01 84 00 00 00</li>
+              <li>lun–sam · 9h–19h</li>
+            </ul>
+          </div>
+        </div>
+        <div class="foot-legal">
+          <span>© 2026 BYU · Tous droits réservés</span>
+          <span>Mentions légales · Confidentialité</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Hero WebGL : voyage spatial (Three.js, bundlé par Astro) -->
+    <script>
+      import * as THREE from 'three';
+
+      const canvas = document.getElementById('gl') as HTMLCanvasElement | null;
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (canvas && !reduce) {
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x04050c, 0.03);
+        const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 220);
+        camera.position.set(0, 0, 8);
+
+        // lumières : soleil chaud + halo froid
+        scene.add(new THREE.AmbientLight(0x3a4568, 0.7));
+        const sun = new THREE.DirectionalLight(0xffd9a0, 2.4);
+        sun.position.set(-5, 3, 6);
+        scene.add(sun);
+        const rimLight = new THREE.PointLight(0x7aa2ff, 80, 140);
+        rimLight.position.set(12, -6, -24);
+        scene.add(rimLight);
+
+        // champ d'étoiles
+        const starN = 1900;
+        const starPos = new Float32Array(starN * 3);
+        for (let i = 0; i < starN; i++) {
+          starPos[i * 3] = (Math.random() - 0.5) * 130;
+          starPos[i * 3 + 1] = (Math.random() - 0.5) * 130;
+          starPos[i * 3 + 2] = 12 - Math.random() * 170;
+        }
+        const starGeo = new THREE.BufferGeometry();
+        starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+        const stars = new THREE.Points(
+          starGeo,
+          new THREE.PointsMaterial({ color: 0xcfe0ff, size: 0.09, sizeAttenuation: true, transparent: true, opacity: 0.9 })
+        );
+        scene.add(stars);
+
+        // planète focale (héro)
+        const planet = new THREE.Mesh(
+          new THREE.SphereGeometry(2.1, 64, 64),
+          new THREE.MeshStandardMaterial({ color: 0x2a3350, roughness: 0.85, metalness: 0.1, emissive: 0x0a1230, emissiveIntensity: 0.45 })
+        );
+        planet.position.set(3.2, -0.7, -4);
+        scene.add(planet);
+        const atmosphere = new THREE.Mesh(
+          new THREE.SphereGeometry(2.5, 48, 48),
+          new THREE.MeshBasicMaterial({ color: 0x7aa2ff, transparent: true, opacity: 0.14, side: THREE.BackSide })
+        );
+        atmosphere.position.copy(planet.position);
+        scene.add(atmosphere);
+
+        // ceinture d'astéroïdes (low-poly = rocheux)
+        const rockGeo = new THREE.IcosahedronGeometry(1, 1);
+        const rockMat = new THREE.MeshStandardMaterial({ color: 0x8a8072, roughness: 1, metalness: 0.05, flatShading: true });
+        const asteroids: THREE.Mesh[] = [];
+        const AST = 28;
+        for (let i = 0; i < AST; i++) {
+          const m = new THREE.Mesh(rockGeo, rockMat);
+          const z = -5 - Math.random() * 46;
+          const spread = 6 + Math.abs(z) * 0.13;
+          m.position.set((Math.random() - 0.5) * spread * 2, (Math.random() - 0.5) * spread, z);
+          const s = 0.25 + Math.random() * 1.1;
+          m.scale.set(s * (0.6 + Math.random() * 0.8), s * (0.6 + Math.random() * 0.8), s * (0.6 + Math.random() * 0.8));
+          m.rotation.set(Math.random() * 6, Math.random() * 6, Math.random() * 6);
+          m.userData.spin = new THREE.Vector3((Math.random() - 0.5) * 0.006, (Math.random() - 0.5) * 0.006, (Math.random() - 0.5) * 0.006);
+          m.userData.drift = (Math.random() - 0.5) * 0.004;
+          scene.add(m);
+          asteroids.push(m);
+        }
+
+        const resize = () => {
+          const w = canvas.clientWidth || window.innerWidth;
+          const h = canvas.clientHeight || window.innerHeight;
+          renderer.setSize(w, h, false);
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+        };
+        window.addEventListener('resize', resize);
+        resize();
+
+        let tmx = 0, tmy = 0, mx = 0, my = 0;
+        window.addEventListener('pointermove', (e) => {
+          tmx = (e.clientX / window.innerWidth) * 2 - 1;
+          tmy = -((e.clientY / window.innerHeight) * 2 - 1);
+        });
+        let scrollTarget = 0, scrollCur = 0;
+        const maxY = () => Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        window.addEventListener('scroll', () => { scrollTarget = window.scrollY / maxY(); }, { passive: true });
+
+        const clock = new THREE.Clock();
+        const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+        const render = () => {
+          requestAnimationFrame(render);
+          if (document.hidden) return;
+          const dt = Math.min(clock.getDelta(), 0.05);
+          mx = lerp(mx, tmx, 0.05);
+          my = lerp(my, tmy, 0.05);
+          scrollCur = lerp(scrollCur, scrollTarget, 0.06);
+          // la caméra vole à travers la ceinture au scroll
+          camera.position.z = 8 - scrollCur * 48;
+          camera.position.x = lerp(camera.position.x, mx * 2.2, 0.1);
+          camera.position.y = lerp(camera.position.y, my * 1.4, 0.1);
+          camera.lookAt(0, 0, camera.position.z - 10);
+          planet.rotation.y += dt * 0.05;
+          atmosphere.position.copy(planet.position);
+          stars.rotation.z += dt * 0.004;
+          for (const a of asteroids) {
+            const spv = a.userData.spin as THREE.Vector3;
+            a.rotation.x += spv.x;
+            a.rotation.y += spv.y;
+            a.rotation.z += spv.z;
+            a.position.x += a.userData.drift as number;
+          }
+          renderer.render(scene, camera);
+        };
+        render();
+      }
+    </script>
+
+    <script is:inline src="/site/scroll.js"></script>
+  </body>
+</html>

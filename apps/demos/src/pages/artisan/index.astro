@@ -1,0 +1,304 @@
+---
+import DemoLayout from '@layouts/DemoLayout.astro';
+import type { DemoTheme } from '@lib/theme';
+
+// Charte du template « artisan / BTP » — industriel, chaleureux, robuste.
+const theme: DemoTheme = {
+  primary: '#ea580c',
+  primaryContrast: '#ffffff',
+  secondary: '#1c1917',
+  accent: '#f59e0b',
+  background: '#ffffff',
+  surface: '#f5f5f4',
+  foreground: '#1c1917',
+  muted: '#57534e',
+  border: '#e7e5e4',
+  fontSans: "'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+  fontHeading: "'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+  radius: '0.375rem',
+};
+
+const nav = [
+  { label: 'Savoir-faire', href: '#services' },
+  { label: 'Réalisations', href: '#realisations' },
+  { label: 'Méthode', href: '#methode' },
+  { label: 'Avis', href: '#avis' },
+];
+
+const services = [
+  {
+    n: '01',
+    title: 'Maçonnerie générale',
+    desc: 'Fondations, murs porteurs, dalles béton. Un gros œuvre exécuté aux règles de l’art.',
+  },
+  {
+    n: '02',
+    title: 'Rénovation complète',
+    desc: 'De la ruine au bien de standing : nous reprenons structure, ouvertures et finitions.',
+  },
+  {
+    n: '03',
+    title: 'Extension & surélévation',
+    desc: 'Gagnez des mètres carrés avec une extension parfaitement intégrée à l’existant.',
+  },
+  {
+    n: '04',
+    title: 'Aménagements extérieurs',
+    desc: 'Terrasses, murets, escaliers béton matricé. Le soin du détail jusque dehors.',
+  },
+];
+
+const realisations = [
+  { title: 'Longère en pierre', place: 'Chartres', tag: 'Rénovation', from: '#78716c', to: '#292524' },
+  { title: 'Extension ossature', place: 'Rambouillet', tag: 'Extension', from: '#ea580c', to: '#7c2d12' },
+  { title: 'Villa contemporaine', place: 'Versailles', tag: 'Gros œuvre', from: '#44403c', to: '#0c0a09' },
+  { title: 'Terrasse béton', place: 'Dreux', tag: 'Extérieur', from: '#f59e0b', to: '#78350f' },
+  { title: 'Réhabilitation corps de ferme', place: 'Maintenon', tag: 'Rénovation', from: '#57534e', to: '#1c1917' },
+  { title: 'Surélévation bois', place: 'Épernon', tag: 'Surélévation', from: '#d6d3d1', to: '#57534e' },
+];
+
+const steps = [
+  { title: 'Visite & écoute', desc: 'On vient sur place, on mesure, on comprend votre projet et vos contraintes.' },
+  { title: 'Devis détaillé', desc: 'Un chiffrage clair, ligne par ligne, sans surprise ni poste caché.' },
+  { title: 'Chantier maîtrisé', desc: 'Un interlocuteur unique, un planning tenu, un chantier propre chaque soir.' },
+  { title: 'Réception & garanties', desc: 'On livre, on vérifie ensemble, et la garantie décennale vous couvre.' },
+];
+
+const avis = [
+  {
+    quote:
+      'Un chantier tenu au jour près et une équipe irréprochable. Notre extension a de l’allure et tout est carré.',
+    name: 'Camille & Julien R.',
+    role: 'Extension — Rambouillet',
+  },
+  {
+    quote:
+      'Devis limpide, aucun dépassement. On a enfin trouvé un artisan qui rappelle et qui explique.',
+    name: 'M. Fontaine',
+    role: 'Rénovation — Chartres',
+  },
+  {
+    quote: 'Du beau travail de maçon, à l’ancienne mais avec les méthodes d’aujourd’hui.',
+    name: 'Sophie D.',
+    role: 'Corps de ferme — Maintenon',
+  },
+];
+---
+
+<DemoLayout
+  theme={theme}
+  title="Atelier Lefèvre — Maçonnerie & Rénovation (démo BYU)"
+  description="Démo de site vitrine pour artisan du BTP, réalisée avec la base BYU."
+>
+  <!-- ===================== HEADER ===================== -->
+  <header class="sticky top-0 z-50 border-b border-white/10 bg-secondary/95 backdrop-blur">
+    <div class="wrap flex h-16 items-center justify-between text-white">
+      <a href="#top" class="flex items-center gap-2 font-heading text-lg font-extrabold uppercase tracking-tight">
+        <span class="grid h-8 w-8 place-items-center rounded bg-primary text-primary-contrast">L</span>
+        Atelier Lefèvre
+      </a>
+      <nav class="hidden items-center gap-8 md:flex" aria-label="Navigation">
+        {nav.map((i) => (
+          <a href={i.href} class="text-sm font-medium text-white/80 no-underline transition hover:text-white">
+            {i.label}
+          </a>
+        ))}
+      </nav>
+      <a
+        href="#devis"
+        class="rounded bg-primary px-4 py-2 text-sm font-semibold text-primary-contrast no-underline transition hover:bg-accent hover:text-secondary"
+      >
+        Devis gratuit
+      </a>
+    </div>
+  </header>
+
+  <!-- ===================== HERO ===================== -->
+  <section id="top" class="relative overflow-hidden bg-secondary text-white">
+    <!-- Texture / motif de chantier -->
+    <div
+      class="pointer-events-none absolute inset-0 opacity-[0.07]"
+      style="background-image:repeating-linear-gradient(45deg,#fff 0,#fff 2px,transparent 2px,transparent 14px)"
+      aria-hidden="true"
+    >
+    </div>
+    <div class="absolute -right-40 top-1/2 h-[38rem] w-[38rem] -translate-y-1/2 rounded-full bg-primary/25 blur-3xl" aria-hidden="true"></div>
+
+    <div class="wrap relative grid gap-12 py-20 md:grid-cols-2 md:items-center md:py-28">
+      <div>
+        <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-accent">
+          <span class="h-1.5 w-1.5 rounded-full bg-accent"></span> Artisan maçon depuis 1998
+        </p>
+        <h1 class="text-5xl font-extrabold uppercase leading-[0.95] sm:text-6xl lg:text-7xl">
+          On bâtit du <span class="text-primary">solide</span>. On tient nos <span class="text-accent">délais</span>.
+        </h1>
+        <p class="mt-6 max-w-md text-lg text-white/70">
+          Maçonnerie, rénovation et extension en Eure-et-Loir. Un interlocuteur unique, un chantier
+          propre, des finitions au cordeau.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#devis" class="rounded bg-primary px-6 py-3 font-semibold text-primary-contrast no-underline transition hover:bg-accent hover:text-secondary">
+            Demander un devis
+          </a>
+          <a href="#realisations" class="rounded border border-white/20 px-6 py-3 font-semibold text-white no-underline transition hover:bg-white/10">
+            Voir nos chantiers
+          </a>
+        </div>
+        <dl class="mt-12 grid max-w-md grid-cols-3 gap-6 border-t border-white/10 pt-8">
+          <div><dt class="text-3xl font-extrabold text-white">25 ans</dt><dd class="text-xs uppercase tracking-wide text-white/50">d’expérience</dd></div>
+          <div><dt class="text-3xl font-extrabold text-white">400+</dt><dd class="text-xs uppercase tracking-wide text-white/50">chantiers livrés</dd></div>
+          <div><dt class="text-3xl font-extrabold text-white">10 ans</dt><dd class="text-xs uppercase tracking-wide text-white/50">garantie décennale</dd></div>
+        </dl>
+      </div>
+
+      <!-- Bloc visuel : "photo" stylisée en dégradé + calque -->
+      <div class="relative">
+        <div class="aspect-[4/5] w-full rounded-lg bg-gradient-to-br from-stone-500 to-stone-900 shadow-2xl ring-1 ring-white/10"
+             style="background-image:linear-gradient(135deg,#57534e,#0c0a09)">
+        </div>
+        <div class="absolute -bottom-6 -left-6 rounded-lg bg-primary px-6 py-4 text-primary-contrast shadow-xl">
+          <p class="text-3xl font-extrabold leading-none">98%</p>
+          <p class="text-xs font-medium uppercase tracking-wide">clients satisfaits</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TRUST BAR ===================== -->
+  <section class="border-b border-border bg-surface">
+    <div class="wrap flex flex-wrap items-center justify-center gap-x-10 gap-y-3 py-5 text-sm font-semibold uppercase tracking-wider text-muted">
+      <span>✔ RGE Qualibat</span>
+      <span>✔ Garantie décennale</span>
+      <span>✔ Devis gratuit sous 72 h</span>
+      <span>✔ Assurance responsabilité civile</span>
+    </div>
+  </section>
+
+  <!-- ===================== SERVICES ===================== -->
+  <section id="services" class="wrap py-20 md:py-28">
+    <div class="reveal max-w-2xl">
+      <p class="text-sm font-bold uppercase tracking-widest text-primary">Savoir-faire</p>
+      <h2 class="mt-3 text-4xl font-extrabold uppercase sm:text-5xl">Un métier, quatre spécialités</h2>
+      <p class="mt-4 text-lg text-muted">Du gros œuvre aux finitions, tout est réalisé par nos équipes — jamais sous-traité à l’aveugle.</p>
+    </div>
+    <div class="mt-12 grid gap-5 sm:grid-cols-2">
+      {services.map((s) => (
+        <article class="reveal group relative overflow-hidden rounded-lg border border-border bg-background p-8 transition hover:border-primary hover:shadow-lg">
+          <span class="font-heading text-6xl font-extrabold text-border transition group-hover:text-primary/20">{s.n}</span>
+          <h3 class="mt-2 text-2xl font-bold">{s.title}</h3>
+          <p class="mt-3 text-muted">{s.desc}</p>
+          <span class="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-primary">En savoir plus →</span>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- ===================== RÉALISATIONS ===================== -->
+  <section id="realisations" class="bg-secondary py-20 text-white md:py-28">
+    <div class="wrap">
+      <div class="reveal flex flex-wrap items-end justify-between gap-4">
+        <div class="max-w-2xl">
+          <p class="text-sm font-bold uppercase tracking-widest text-accent">Réalisations</p>
+          <h2 class="mt-3 text-4xl font-extrabold uppercase sm:text-5xl">Nos derniers chantiers</h2>
+        </div>
+        <a href="#devis" class="text-sm font-semibold text-accent no-underline hover:text-white">Un projet similaire ? →</a>
+      </div>
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {realisations.map((r) => (
+          <article class="reveal group relative aspect-[4/3] overflow-hidden rounded-lg ring-1 ring-white/10">
+            <div class="absolute inset-0 transition duration-500 group-hover:scale-105"
+                 style={`background-image:linear-gradient(140deg,${r.from},${r.to})`}></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
+            <div class="absolute left-4 top-4 rounded bg-primary px-2 py-1 text-xs font-bold uppercase tracking-wide text-primary-contrast">{r.tag}</div>
+            <div class="absolute bottom-4 left-4 right-4">
+              <h3 class="text-xl font-bold">{r.title}</h3>
+              <p class="text-sm text-white/70">{r.place}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MÉTHODE ===================== -->
+  <section id="methode" class="wrap py-20 md:py-28">
+    <div class="reveal max-w-2xl">
+      <p class="text-sm font-bold uppercase tracking-widest text-primary">Méthode</p>
+      <h2 class="mt-3 text-4xl font-extrabold uppercase sm:text-5xl">Comment ça se passe</h2>
+    </div>
+    <ol class="mt-12 grid gap-6 md:grid-cols-4">
+      {steps.map((s, i) => (
+        <li class="reveal relative rounded-lg border border-border bg-surface p-6">
+          <span class="grid h-11 w-11 place-items-center rounded-full bg-primary text-lg font-extrabold text-primary-contrast">{i + 1}</span>
+          <h3 class="mt-4 text-lg font-bold">{s.title}</h3>
+          <p class="mt-2 text-sm text-muted">{s.desc}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- ===================== AVIS ===================== -->
+  <section id="avis" class="bg-surface py-20 md:py-28">
+    <div class="wrap">
+      <div class="reveal max-w-2xl">
+        <p class="text-sm font-bold uppercase tracking-widest text-primary">Ils nous ont fait confiance</p>
+        <h2 class="mt-3 text-4xl font-extrabold uppercase sm:text-5xl">La parole aux clients</h2>
+      </div>
+      <div class="mt-12 grid gap-5 md:grid-cols-3">
+        {avis.map((a) => (
+          <figure class="reveal flex flex-col rounded-lg border border-border bg-background p-8">
+            <div class="text-accent" aria-hidden="true">★★★★★</div>
+            <blockquote class="mt-4 flex-1 text-lg font-medium leading-relaxed">“{a.quote}”</blockquote>
+            <figcaption class="mt-6 border-t border-border pt-4">
+              <p class="font-bold">{a.name}</p>
+              <p class="text-sm text-muted">{a.role}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CTA / DEVIS ===================== -->
+  <section id="devis" class="relative overflow-hidden bg-primary py-20 text-primary-contrast md:py-28">
+    <div class="pointer-events-none absolute inset-0 opacity-10"
+         style="background-image:repeating-linear-gradient(-45deg,#000 0,#000 3px,transparent 3px,transparent 20px)" aria-hidden="true"></div>
+    <div class="wrap relative grid gap-12 md:grid-cols-2 md:items-center">
+      <div class="reveal">
+        <h2 class="text-4xl font-extrabold uppercase leading-tight sm:text-5xl">Parlons de votre projet</h2>
+        <p class="mt-4 max-w-md text-lg text-primary-contrast/90">Un devis gratuit et détaillé sous 72 h. Sans engagement, sans blabla.</p>
+        <ul class="mt-8 space-y-3 text-primary-contrast/90">
+          <li>📞 02 37 00 00 00</li>
+          <li>✉️ contact@atelier-lefevre.fr</li>
+          <li>📍 Zone artisanale, 28000 Chartres</li>
+        </ul>
+      </div>
+      <form class="reveal grid gap-4 rounded-lg bg-background p-6 text-foreground shadow-xl">
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label class="text-sm font-semibold">Nom
+            <input type="text" required class="mt-1 w-full rounded border border-border px-3 py-2 font-normal" />
+          </label>
+          <label class="text-sm font-semibold">Téléphone
+            <input type="tel" class="mt-1 w-full rounded border border-border px-3 py-2 font-normal" />
+          </label>
+        </div>
+        <label class="text-sm font-semibold">Votre projet
+          <textarea rows="4" required class="mt-1 w-full rounded border border-border px-3 py-2 font-normal"></textarea>
+        </label>
+        <button type="button" class="rounded bg-primary py-3 font-semibold text-primary-contrast transition hover:bg-secondary">
+          Envoyer ma demande
+        </button>
+        <p class="text-center text-xs text-muted">Démo — formulaire non connecté.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="bg-secondary py-12 text-white/70">
+    <div class="wrap flex flex-col items-center justify-between gap-4 text-sm sm:flex-row">
+      <p class="font-heading text-base font-extrabold uppercase text-white">Atelier Lefèvre</p>
+      <p>Démo réalisée avec la base <span class="font-semibold text-accent">BYU</span> — contenu fictif.</p>
+      <a href="/" class="text-white/70 no-underline hover:text-white">← Tous les templates</a>
+    </div>
+  </footer>
+</DemoLayout>
