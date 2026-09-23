@@ -110,6 +110,98 @@
   addEventListener('resize', onScroll);
   onScroll();
 
+  const fine = window.matchMedia('(pointer: fine)').matches;
+
+  /* ── scroll fluide (inertie) · desktop uniquement ──── */
+  let smoothTo = (y) => window.scrollTo(0, y);
+  if (fine && !reduce) {
+    let target = window.scrollY, current = target, ticking = false;
+    const maxY = () => Math.max(0, document.documentElement.scrollHeight - innerHeight);
+    const run = () => {
+      current += (target - current) * 0.11;
+      if (Math.abs(target - current) < 0.4) { current = target; ticking = false; }
+      window.scrollTo(0, current);
+      if (ticking) requestAnimationFrame(run);
+    };
+    const kick = () => { if (!ticking) { ticking = true; requestAnimationFrame(run); } };
+    addEventListener('wheel', (e) => {
+      if (e.ctrlKey) return;                       // laisser le zoom navigateur
+      e.preventDefault();
+      const unit = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerHeight : 1;
+      target = clamp(target + e.deltaY * unit, 0, maxY());
+      kick();
+    }, { passive: false });
+    addEventListener('scroll', () => { if (!ticking) { target = current = window.scrollY; } }, { passive: true });
+    addEventListener('resize', () => { target = clamp(target, 0, maxY()); });
+    smoothTo = (y) => { target = clamp(y, 0, maxY()); kick(); };
+  }
+
+  /* ── ancres douces ─────────────────────────────────── */
+  document.querySelectorAll('a[href^="#"]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href');
+      if (!id || id === '#') return;
+      const t = document.querySelector(id);
+      if (!t) return;
+      e.preventDefault();
+      smoothTo(t.getBoundingClientRect().top + window.scrollY - 64);
+    });
+  });
+
+  /* ── preloader (compteur 0→100) ────────────────────── */
+  const pre = document.getElementById('preloader');
+  let loaded = false;
+  const endLoad = () => {
+    if (loaded) return; loaded = true;
+    document.body.classList.remove('is-loading');
+    document.body.classList.add('loaded');
+    if (pre) { pre.classList.add('done'); setTimeout(() => pre.remove(), 900); }
+  };
+  if (pre && !reduce) {
+    const cEl = pre.querySelector('.pre-count');
+    const t0 = performance.now(), dur = 1100;
+    const step = (now) => {
+      const t = clamp((now - t0) / dur);
+      if (cEl) cEl.textContent = String(Math.round(ease(t) * 100));
+      if (t < 1) requestAnimationFrame(step); else endLoad();
+    };
+    requestAnimationFrame(step);
+    setTimeout(endLoad, 2600); // sécurité anti-blocage
+  } else {
+    endLoad();
+  }
+
+  /* ── curseur personnalisé + boutons magnétiques ────── */
+  if (fine && !reduce) {
+    document.documentElement.classList.add('has-cursor');
+    const ring = document.createElement('div'); ring.className = 'cursor-ring';
+    const dot = document.createElement('div'); dot.className = 'cursor-dot';
+    document.body.append(ring, dot);
+    let rx = innerWidth / 2, ry = innerHeight / 2, tx = rx, ty = ry;
+    addEventListener('pointermove', (e) => {
+      tx = e.clientX; ty = e.clientY;
+      dot.style.transform = `translate(${tx}px,${ty}px) translate(-50%,-50%)`;
+    });
+    const cursorLoop = () => {
+      rx += (tx - rx) * 0.18; ry += (ty - ry) * 0.18;
+      ring.style.transform = `translate(${rx}px,${ry}px) translate(-50%,-50%)`;
+      requestAnimationFrame(cursorLoop);
+    };
+    cursorLoop();
+    const hoverSel = 'a,button,.btn,[data-magnetic]';
+    addEventListener('pointerover', (e) => { if (e.target.closest && e.target.closest(hoverSel)) document.documentElement.classList.add('cursor-lg'); });
+    addEventListener('pointerout', (e) => { if (e.target.closest && e.target.closest(hoverSel)) document.documentElement.classList.remove('cursor-lg'); });
+
+    document.querySelectorAll('.btn,[data-magnetic]').forEach((el) => {
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        const mx = e.clientX - (r.left + r.width / 2), my = e.clientY - (r.top + r.height / 2);
+        el.style.transform = `translate(${(mx * 0.28).toFixed(1)}px,${(my * 0.4).toFixed(1)}px)`;
+      });
+      el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+    });
+  }
+
   /* ════════════════════════════════════════════════════
      CANVAS · tunnel de particules 3D
      ════════════════════════════════════════════════════ */
