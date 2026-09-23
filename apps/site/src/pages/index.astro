@@ -17,7 +17,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/site/styles.css" />
@@ -301,15 +301,15 @@
         mc.width = mc.height = 512;
         const g = mc.getContext('2d')!;
         const grad = g.createRadialGradient(180, 150, 20, 256, 256, 300);
-        grad.addColorStop(0, '#f2f5ff');
-        grad.addColorStop(0.3, '#8f8cff');
-        grad.addColorStop(0.62, '#4a3b8f');
-        grad.addColorStop(1, '#070810');
+        grad.addColorStop(0, '#fdf7ea');
+        grad.addColorStop(0.32, '#cda869');
+        grad.addColorStop(0.64, '#5f4a30');
+        grad.addColorStop(1, '#130f08');
         g.fillStyle = grad;
         g.fillRect(0, 0, 512, 512);
         const rim = g.createRadialGradient(360, 380, 10, 256, 256, 300);
-        rim.addColorStop(0, 'rgba(34,211,238,.55)');
-        rim.addColorStop(0.5, 'rgba(34,211,238,0)');
+        rim.addColorStop(0, 'rgba(180,82,46,.5)');
+        rim.addColorStop(0.5, 'rgba(180,82,46,0)');
         g.fillStyle = rim;
         g.fillRect(0, 0, 512, 512);
         const matcap = new THREE.CanvasTexture(mc);
