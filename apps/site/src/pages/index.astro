@@ -17,7 +17,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/site/styles.css" />
@@ -256,7 +256,7 @@
       </div>
     </footer>
 
-    <!-- Hero WebGL : métal liquide (Three.js, bundlé par Astro) -->
+    <!-- Hero WebGL : voyage spatial (Three.js, bundlé par Astro) -->
     <script>
       import * as THREE from 'three';
 
@@ -264,84 +264,71 @@
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       if (canvas && !reduce) {
-        // bruit simplex 3D (Ashima Arts, MIT) — pour déformer la surface
-        const NOISE = `
-        vec3 mod289(vec3 x){return x-floor(x*(1.0/289.0))*289.0;}
-        vec4 mod289(vec4 x){return x-floor(x*(1.0/289.0))*289.0;}
-        vec4 permute(vec4 x){return mod289(((x*34.0)+1.0)*x);}
-        vec4 taylorInvSqrt(vec4 r){return 1.79284291400159-0.85373472095314*r;}
-        float snoise(vec3 v){
-          const vec2 C=vec2(1.0/6.0,1.0/3.0);const vec4 D=vec4(0.0,0.5,1.0,2.0);
-          vec3 i=floor(v+dot(v,C.yyy));vec3 x0=v-i+dot(i,C.xxx);
-          vec3 g=step(x0.yzx,x0.xyz);vec3 l=1.0-g;vec3 i1=min(g.xyz,l.zxy);vec3 i2=max(g.xyz,l.zxy);
-          vec3 x1=x0-i1+C.xxx;vec3 x2=x0-i2+C.yyy;vec3 x3=x0-D.yyy;
-          i=mod289(i);
-          vec4 p=permute(permute(permute(i.z+vec4(0.0,i1.z,i2.z,1.0))+i.y+vec4(0.0,i1.y,i2.y,1.0))+i.x+vec4(0.0,i1.x,i2.x,1.0));
-          float n_=0.142857142857;vec3 ns=n_*D.wyz-D.xzx;
-          vec4 j=p-49.0*floor(p*ns.z*ns.z);
-          vec4 x_=floor(j*ns.z);vec4 y_=floor(j-7.0*x_);
-          vec4 x=x_*ns.x+ns.yyyy;vec4 y=y_*ns.x+ns.yyyy;vec4 h=1.0-abs(x)-abs(y);
-          vec4 b0=vec4(x.xy,y.xy);vec4 b1=vec4(x.zw,y.zw);
-          vec4 s0=floor(b0)*2.0+1.0;vec4 s1=floor(b1)*2.0+1.0;vec4 sh=-step(h,vec4(0.0));
-          vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy;vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
-          vec3 p0=vec3(a0.xy,h.x);vec3 p1=vec3(a0.zw,h.y);vec3 p2=vec3(a1.xy,h.z);vec3 p3=vec3(a1.zw,h.w);
-          vec4 norm=taylorInvSqrt(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));
-          p0*=norm.x;p1*=norm.y;p2*=norm.z;p3*=norm.w;
-          vec4 m=max(0.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.0);m=m*m;
-          return 42.0*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));
-        }`;
-
         const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
         renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+
         const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
-        camera.position.z = 3.4;
+        scene.fog = new THREE.FogExp2(0x04050c, 0.03);
+        const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 220);
+        camera.position.set(0, 0, 8);
 
-        // matcap chromé généré à la volée (pas d'asset externe)
-        const mc = document.createElement('canvas');
-        mc.width = mc.height = 512;
-        const g = mc.getContext('2d')!;
-        const grad = g.createRadialGradient(180, 150, 20, 256, 256, 300);
-        grad.addColorStop(0, '#fdf7ea');
-        grad.addColorStop(0.32, '#cda869');
-        grad.addColorStop(0.64, '#5f4a30');
-        grad.addColorStop(1, '#130f08');
-        g.fillStyle = grad;
-        g.fillRect(0, 0, 512, 512);
-        const rim = g.createRadialGradient(360, 380, 10, 256, 256, 300);
-        rim.addColorStop(0, 'rgba(180,82,46,.5)');
-        rim.addColorStop(0.5, 'rgba(180,82,46,0)');
-        g.fillStyle = rim;
-        g.fillRect(0, 0, 512, 512);
-        const matcap = new THREE.CanvasTexture(mc);
-        matcap.colorSpace = THREE.SRGBColorSpace;
+        // lumières : soleil chaud + halo froid
+        scene.add(new THREE.AmbientLight(0x3a4568, 0.7));
+        const sun = new THREE.DirectionalLight(0xffd9a0, 2.4);
+        sun.position.set(-5, 3, 6);
+        scene.add(sun);
+        const rimLight = new THREE.PointLight(0x7aa2ff, 80, 140);
+        rimLight.position.set(12, -6, -24);
+        scene.add(rimLight);
 
-        const uniforms = {
-          uTime: { value: 0 },
-          uAmp: { value: 0.3 },
-          uMouse: { value: new THREE.Vector2(0, 0) },
-        };
-        const material = new THREE.MeshMatcapMaterial({ matcap });
-        material.onBeforeCompile = (sh) => {
-          sh.uniforms.uTime = uniforms.uTime;
-          sh.uniforms.uAmp = uniforms.uAmp;
-          sh.uniforms.uMouse = uniforms.uMouse;
-          sh.vertexShader =
-            'uniform float uTime; uniform float uAmp; uniform vec2 uMouse;\n' + NOISE + '\n' + sh.vertexShader;
-          sh.vertexShader = sh.vertexShader.replace(
-            '#include <begin_vertex>',
-            `#include <begin_vertex>
-             float n1 = snoise(normal * 1.2 + vec3(uTime * 0.28));
-             float n2 = snoise(normal * 2.7 - vec3(uTime * 0.2));
-             float d = n1 * 0.65 + n2 * 0.35;
-             d += (uMouse.x * normal.x + uMouse.y * normal.y) * 0.6;
-             transformed += normal * d * uAmp;`
-          );
-        };
+        // champ d'étoiles
+        const starN = 1900;
+        const starPos = new Float32Array(starN * 3);
+        for (let i = 0; i < starN; i++) {
+          starPos[i * 3] = (Math.random() - 0.5) * 130;
+          starPos[i * 3 + 1] = (Math.random() - 0.5) * 130;
+          starPos[i * 3 + 2] = 12 - Math.random() * 170;
+        }
+        const starGeo = new THREE.BufferGeometry();
+        starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+        const stars = new THREE.Points(
+          starGeo,
+          new THREE.PointsMaterial({ color: 0xcfe0ff, size: 0.09, sizeAttenuation: true, transparent: true, opacity: 0.9 })
+        );
+        scene.add(stars);
 
-        const geometry = new THREE.IcosahedronGeometry(1, 96);
-        const mesh = new THREE.Mesh(geometry, material);
-        scene.add(mesh);
+        // planète focale (héro)
+        const planet = new THREE.Mesh(
+          new THREE.SphereGeometry(2.1, 64, 64),
+          new THREE.MeshStandardMaterial({ color: 0x2a3350, roughness: 0.85, metalness: 0.1, emissive: 0x0a1230, emissiveIntensity: 0.45 })
+        );
+        planet.position.set(3.2, -0.7, -4);
+        scene.add(planet);
+        const atmosphere = new THREE.Mesh(
+          new THREE.SphereGeometry(2.5, 48, 48),
+          new THREE.MeshBasicMaterial({ color: 0x7aa2ff, transparent: true, opacity: 0.14, side: THREE.BackSide })
+        );
+        atmosphere.position.copy(planet.position);
+        scene.add(atmosphere);
+
+        // ceinture d'astéroïdes (low-poly = rocheux)
+        const rockGeo = new THREE.IcosahedronGeometry(1, 1);
+        const rockMat = new THREE.MeshStandardMaterial({ color: 0x8a8072, roughness: 1, metalness: 0.05, flatShading: true });
+        const asteroids: THREE.Mesh[] = [];
+        const AST = 28;
+        for (let i = 0; i < AST; i++) {
+          const m = new THREE.Mesh(rockGeo, rockMat);
+          const z = -5 - Math.random() * 46;
+          const spread = 6 + Math.abs(z) * 0.13;
+          m.position.set((Math.random() - 0.5) * spread * 2, (Math.random() - 0.5) * spread, z);
+          const s = 0.25 + Math.random() * 1.1;
+          m.scale.set(s * (0.6 + Math.random() * 0.8), s * (0.6 + Math.random() * 0.8), s * (0.6 + Math.random() * 0.8));
+          m.rotation.set(Math.random() * 6, Math.random() * 6, Math.random() * 6);
+          m.userData.spin = new THREE.Vector3((Math.random() - 0.5) * 0.006, (Math.random() - 0.5) * 0.006, (Math.random() - 0.5) * 0.006);
+          m.userData.drift = (Math.random() - 0.5) * 0.004;
+          scene.add(m);
+          asteroids.push(m);
+        }
 
         const resize = () => {
           const w = canvas.clientWidth || window.innerWidth;
@@ -358,31 +345,34 @@
           tmx = (e.clientX / window.innerWidth) * 2 - 1;
           tmy = -((e.clientY / window.innerHeight) * 2 - 1);
         });
-        let scrollT = 0;
-        window.addEventListener('scroll', () => {
-          scrollT = window.scrollY / window.innerHeight;
-        }, { passive: true });
-
-        let visible = true;
-        const hero = document.querySelector('.hero');
-        if (hero) new IntersectionObserver((es) => { const e = es[0]; if (e) visible = e.isIntersecting; }).observe(hero);
+        let scrollTarget = 0, scrollCur = 0;
+        const maxY = () => Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        window.addEventListener('scroll', () => { scrollTarget = window.scrollY / maxY(); }, { passive: true });
 
         const clock = new THREE.Clock();
         const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
         const render = () => {
           requestAnimationFrame(render);
-          if (!visible || document.hidden) return;
-          const t = clock.getElapsedTime();
-          uniforms.uTime.value = t;
+          if (document.hidden) return;
+          const dt = Math.min(clock.getDelta(), 0.05);
           mx = lerp(mx, tmx, 0.05);
           my = lerp(my, tmy, 0.05);
-          uniforms.uMouse.value.set(mx, my);
-          uniforms.uAmp.value = 0.3 + Math.min(scrollT, 1.2) * 0.25; // se déchaîne au scroll
-          mesh.rotation.y += 0.0018;
-          mesh.rotation.x = my * 0.35;
-          mesh.rotation.z += 0.0005;
-          const s = 1 + Math.sin(t * 0.8) * 0.02;
-          mesh.scale.set(s, s, s);
+          scrollCur = lerp(scrollCur, scrollTarget, 0.06);
+          // la caméra vole à travers la ceinture au scroll
+          camera.position.z = 8 - scrollCur * 48;
+          camera.position.x = lerp(camera.position.x, mx * 2.2, 0.1);
+          camera.position.y = lerp(camera.position.y, my * 1.4, 0.1);
+          camera.lookAt(0, 0, camera.position.z - 10);
+          planet.rotation.y += dt * 0.05;
+          atmosphere.position.copy(planet.position);
+          stars.rotation.z += dt * 0.004;
+          for (const a of asteroids) {
+            const spv = a.userData.spin as THREE.Vector3;
+            a.rotation.x += spv.x;
+            a.rotation.y += spv.y;
+            a.rotation.z += spv.z;
+            a.position.x += a.userData.drift as number;
+          }
           renderer.render(scene, camera);
         };
         render();
