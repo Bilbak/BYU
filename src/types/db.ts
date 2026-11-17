@@ -1,51 +1,21 @@
-// Types partagés avec l'app mobile (copie synchronisée de byu-app/src/types/db.ts).
-// Ne modifier ici QUE si on sync la même modif côté app (sinon divergence).
-
 export type UserRole = "client" | "dev" | "admin";
 
 export type ModuleKind =
-  | "site"
-  | "app"
-  | "landing"
-  | "shop"
-  | "dash"
-  | "ai"
-  | "brand"
-  | "api";
+  | "site" | "app" | "landing" | "shop"
+  | "dash" | "ai" | "brand" | "api";
 
 export type ProjectStatus =
-  | "draft"
-  | "quoting"
-  | "quoted"
-  | "paid"
-  | "building"
-  | "delivered"
-  | "cancelled";
+  | "draft" | "quoting" | "quoted" | "paid"
+  | "building" | "delivered" | "cancelled";
 
 export type ModuleStatus =
-  | "pending"
-  | "offered"
-  | "assigned"
-  | "in_progress"
-  | "submitted"
-  | "revision"
-  | "accepted"
-  | "cancelled";
+  | "pending" | "offered" | "assigned" | "in_progress"
+  | "submitted" | "revision" | "accepted" | "cancelled";
 
 export type MissionStatus =
-  | "pending"
-  | "accepted"
-  | "rejected"
-  | "expired"
-  | "cancelled";
+  | "pending" | "accepted" | "rejected" | "expired" | "cancelled";
 
-export type PaymentStatus =
-  | "pending"
-  | "held"
-  | "released"
-  | "refunded"
-  | "failed";
-
+export type PaymentStatus = "pending" | "held" | "released" | "refunded" | "failed";
 export type PayoutStatus = "pending" | "paid" | "failed";
 
 export interface Profile {

@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import MarketplaceTicker from "@/components/MarketplaceTicker";
-import GlobalShortcuts from "@/components/GlobalShortcuts";
-import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/constants";
+import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
+import MarketplaceTicker from "@/components/layout/MarketplaceTicker";
+import CustomCursor from "@/components/layout/CustomCursor";
+import SmoothScroll from "@/components/layout/SmoothScroll";
+import { SITE_NAME, SITE_DESCRIPTION } from "@/lib/constants";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -14,7 +15,9 @@ const inter = Inter({
   display: "swap",
 });
 
-const jbMono = JetBrains_Mono({
+// Syne for display headings — loaded via CSS variable fallback
+// We use system font stack + Inter weight 900 for display
+const fontMono = Inter({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-mono",
@@ -22,7 +25,7 @@ const jbMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#07080B",
+  themeColor: "#050507",
   width: "device-width",
   initialScale: 1,
 };
@@ -30,78 +33,38 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3100"),
   title: {
-    default: `${SITE_NAME} — La marketplace IA qui livre votre projet digital en jours`,
+    default: `${SITE_NAME} — La marketplace IA qui livre votre projet digital`,
     template: `%s · ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
-  applicationName: SITE_NAME,
-  authors: [{ name: "BYU", url: "https://byu.dev" }],
-  generator: "Next.js",
-  keywords: [
-    "BYU",
-    "BY YOU",
-    "marketplace IA",
-    "développeur freelance France",
-    "site internet",
-    "application mobile",
-    "landing page",
-    "devis IA",
-    "escrow Stripe",
-    "orchestration projet digital",
-  ],
-  referrer: "origin-when-cross-origin",
-  icons: {
-    icon: [
-      { url: "/favicon.png", type: "image/png" },
-      { url: "/icon.png", sizes: "192x192", type: "image/png" },
-    ],
-    apple: "/icon.png",
-  },
+  keywords: ["BYU", "BY YOU", "marketplace IA", "développeur freelance", "site internet", "application mobile"],
   openGraph: {
     title: `${SITE_NAME} — BY YOU`,
     description: SITE_DESCRIPTION,
     type: "website",
     locale: "fr_FR",
     siteName: SITE_NAME,
-    url: "/",
   },
   twitter: {
     card: "summary_large_image",
     title: `${SITE_NAME} — BY YOU`,
     description: SITE_DESCRIPTION,
-    creator: "@byu_dev",
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-  alternates: {
-    canonical: "/",
-    languages: { "fr-FR": "/" },
-  },
+  robots: { index: true, follow: true },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={`dark ${inter.variable} ${jbMono.variable}`}>
+    <html lang="fr" className={`dark ${inter.variable} ${fontMono.variable}`}>
       <body className="font-sans">
-        <a href="#main-content" className="skip-link">
-          Aller au contenu principal
-        </a>
-        <GlobalShortcuts />
+        <a href="#main-content" className="skip-link">Aller au contenu</a>
+        <SmoothScroll />
+        <CustomCursor />
         <MarketplaceTicker />
         <Header />
-        <main id="main-content">{children}</main>
+        <main id="main-content" className="pb-[34px]">
+          {children}
+        </main>
         <Footer />
       </body>
     </html>

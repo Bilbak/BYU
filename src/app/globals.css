@@ -6,176 +6,236 @@
   :root {
     color-scheme: dark;
   }
+
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    scroll-behavior: smooth;
-    background: #07080B;
+    background: #050507;
+    overflow-x: hidden;
   }
+
   body {
-    @apply bg-bg text-fg font-sans min-h-screen;
-    background-image:
-      radial-gradient(1200px 600px at 15% -10%, rgba(124, 92, 255, 0.12), transparent 60%),
-      radial-gradient(900px 500px at 100% 10%, rgba(0, 212, 170, 0.08), transparent 60%);
-    background-attachment: fixed;
+    @apply bg-bg text-fg font-sans min-h-screen overflow-x-hidden;
+    cursor: none;
   }
+
+  /* Hide default cursor — custom cursor handles it */
+  * { cursor: none !important; }
+
   ::selection {
-    background: #7C5CFF;
+    background: rgba(124, 92, 255, 0.4);
     color: #fff;
   }
-  * {
-    border-color: rgb(28 33 48);
-  }
-  *:focus {
-    outline: none;
-  }
+
   *:focus-visible {
     outline: 2px solid #7C5CFF;
-    outline-offset: 2px;
+    outline-offset: 3px;
     border-radius: 4px;
   }
-  button:focus-visible,
-  a:focus-visible {
-    outline-offset: 3px;
+
+  h1, h2, h3, h4 {
+    @apply font-display;
   }
 }
 
 @layer components {
+  /* Layout */
   .container-xl {
-    @apply mx-auto max-w-[1240px] px-5 sm:px-8;
+    @apply mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12;
   }
 
+  /* Buttons */
   .btn-primary {
-    @apply relative inline-flex items-center justify-center rounded-byuS bg-violet text-white px-5 py-2.5 text-[14px] font-semibold hover:bg-violetDk transition-all border border-white/10;
-    box-shadow: 0 0 0 1px rgba(124, 92, 255, 0.4), 0 10px 30px -10px rgba(124, 92, 255, 0.8);
+    @apply relative inline-flex items-center justify-center gap-2 rounded-byuS bg-violet text-white px-6 py-3 text-[14px] font-semibold transition-all duration-300 overflow-hidden;
+    box-shadow: 0 0 30px -8px rgba(124, 92, 255, 0.8);
   }
+  .btn-primary::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-violet-lt to-violet opacity-0 transition-opacity duration-300;
+  }
+  .btn-primary:hover::before { @apply opacity-100; }
   .btn-primary:hover {
-    box-shadow: 0 0 0 1px rgba(124, 92, 255, 0.6), 0 14px 40px -10px rgba(124, 92, 255, 1);
+    box-shadow: 0 0 50px -6px rgba(124, 92, 255, 1);
+    transform: translateY(-1px);
   }
-  .btn-secondary {
-    @apply inline-flex items-center justify-center rounded-byuS bg-elev text-fg border border-border px-5 py-2.5 text-[14px] font-semibold hover:bg-elev2 hover:border-borderStrong transition-colors;
+
+  .btn-outline {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-byuS border border-border text-fg-2 px-6 py-3 text-[14px] font-medium transition-all duration-300;
   }
+  .btn-outline:hover {
+    @apply border-border-strong text-fg;
+    background: rgba(255,255,255,0.04);
+  }
+
   .btn-ghost {
-    @apply inline-flex items-center justify-center rounded-byuS bg-transparent border border-border text-fg2 px-5 py-2.5 text-[14px] font-medium hover:text-fg hover:border-borderStrong transition-colors;
-  }
-  .btn-danger {
-    @apply inline-flex items-center justify-center rounded-byuS bg-rose/15 text-rose border border-rose/30 px-5 py-2.5 text-[14px] font-semibold hover:bg-rose/25 transition-colors;
+    @apply inline-flex items-center justify-center gap-2 text-fg-3 text-[14px] font-medium transition-colors duration-200 hover:text-fg;
   }
 
-  .chip {
-    @apply inline-flex items-center gap-1.5 rounded-full bg-elev border border-border px-2.5 py-0.5 text-[11px] font-medium text-fg2 font-mono;
-  }
-  .chip-glow {
-    @apply inline-flex items-center gap-1.5 rounded-full bg-violetSoft/40 border border-violet/30 px-2.5 py-0.5 text-[11px] font-semibold text-violet font-mono;
-  }
-  .chip-teal {
-    @apply inline-flex items-center gap-1.5 rounded-full bg-teal/10 border border-teal/30 px-2.5 py-0.5 text-[11px] font-semibold text-teal font-mono;
-  }
-
-  .eyebrow {
-    @apply inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-fg3 font-mono;
-  }
-  .eyebrow::before {
-    content: "";
-    @apply inline-block h-px w-6 bg-border;
-  }
-
-  .h1 {
-    @apply text-[40px] sm:text-[56px] md:text-[68px] lg:text-[76px] font-display font-bold tracking-tightest2 leading-[1.02] text-fg;
-  }
-  .h2 {
-    @apply text-[30px] sm:text-[40px] md:text-[48px] font-display font-bold tracking-tightest2 leading-[1.05] text-fg;
-  }
-
+  /* Cards */
   .card {
-    @apply relative bg-surface border border-border rounded-byu;
-    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.035) inset, 0 8px 24px rgba(0, 0, 0, 0.25);
+    @apply rounded-byu bg-surface border border-border;
   }
   .card-hover {
-    @apply transition-all duration-300;
+    @apply transition-all duration-300 hover:border-border-strong hover:-translate-y-0.5;
+    background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, transparent 100%);
   }
   .card-hover:hover {
-    @apply border-borderStrong;
-    box-shadow:
-      0 1px 0 rgba(255, 255, 255, 0.05) inset,
-      0 0 0 1px rgba(124, 92, 255, 0.15),
-      0 16px 40px rgba(124, 92, 255, 0.12);
-    transform: translateY(-2px);
+    background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 100%);
+    box-shadow: 0 20px 60px -20px rgba(0,0,0,0.5);
   }
 
-  .panel {
-    @apply bg-gradient-to-b from-elev to-surface border border-border rounded-byu;
+  /* Glass card */
+  .card-glass {
+    @apply rounded-byu border border-white/10;
+    background: rgba(255,255,255,0.03);
+    backdrop-filter: blur(20px);
   }
 
-  .input-dark {
-    @apply w-full rounded-byuS bg-bg/60 border border-border px-4 py-3 text-[14px] text-fg placeholder-fg4 outline-none transition-colors font-sans focus:border-violet/60 focus:bg-elev/80;
+  /* Chips */
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-border bg-elevated px-3 py-1 text-[11px] font-medium text-fg-3 font-mono;
+  }
+  .chip-violet {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-violet/30 bg-violet-soft px-3 py-1 text-[11px] font-semibold text-violet font-mono;
+  }
+  .chip-teal {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-teal/30 bg-teal/10 px-3 py-1 text-[11px] font-semibold text-teal font-mono;
   }
 
-  .kbd {
-    @apply inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-[5px] border border-border bg-bg text-fg3 font-mono text-[10px] font-semibold;
-  }
-
-  .live-dot {
-    @apply inline-block h-2 w-2 rounded-full bg-teal animate-pulse-dot;
-    box-shadow: 0 0 12px rgba(0, 212, 170, 0.8);
-  }
-
-  .divider-glow {
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(124, 92, 255, 0.5), transparent);
+  /* Typography */
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.25em] text-fg-3 font-mono;
   }
 
   .gradient-text {
-    background: linear-gradient(135deg, #9F82FF 0%, #5BB8FF 50%, #00D4AA 100%);
+    background: linear-gradient(135deg, #7C5CFF 0%, #00D4AA 100%);
     -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
     background-clip: text;
-    color: transparent;
   }
 
+  .gradient-text-amber {
+    background: linear-gradient(135deg, #FFB940 0%, #FF4D6A 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Mono label */
   .mono-label {
-    @apply font-mono text-[10.5px] uppercase tracking-[0.2em] text-fg3;
+    @apply font-mono text-[11px] uppercase tracking-[0.18em] text-fg-4;
   }
 
-  .skip-link {
-    @apply absolute left-4 top-4 -translate-y-[200%] focus-visible:translate-y-0 z-[100] bg-violet text-white px-4 py-2 rounded-byuS font-semibold text-sm transition-transform;
+  /* Live dot */
+  .live-dot {
+    @apply inline-block h-1.5 w-1.5 rounded-full bg-teal;
+    animation: pulse_dot 2s ease-in-out infinite;
   }
 
-  .breadcrumb {
-    @apply flex items-center gap-2 font-mono text-[11.5px] text-fg3 flex-wrap;
+  /* Inputs */
+  .input {
+    @apply w-full rounded-byuS border border-border bg-elevated text-fg placeholder:text-fg-4 px-4 py-3 text-[14px] transition-colors duration-200;
   }
-  .breadcrumb a:hover {
-    @apply text-fg;
+  .input:focus {
+    @apply border-violet/50 outline-none;
+    box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.1);
   }
-  .breadcrumb .sep {
-    @apply text-fg4 select-none;
-  }
-}
 
-@layer utilities {
+  .textarea {
+    @apply input resize-none;
+  }
+
+  /* Section spacing */
+  .section {
+    @apply py-24 md:py-32;
+  }
+
+  /* Divider */
+  .divider {
+    @apply border-t border-border;
+  }
+
+  /* Badge status */
+  .badge {
+    @apply inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-mono font-bold tracking-[0.15em] border;
+  }
+  .badge-draft { @apply bg-fg-4/15 text-fg-3 border-fg-4/30; }
+  .badge-paid { @apply bg-teal/10 text-teal border-teal/30; }
+  .badge-building { @apply bg-amber/10 text-amber border-amber/30; }
+  .badge-delivered { @apply bg-teal/10 text-teal border-teal/30; }
+  .badge-cancelled { @apply bg-rose/10 text-rose border-rose/30; }
+  .badge-quoting { @apply bg-violet/10 text-violet border-violet/30; }
+  .badge-quoted { @apply bg-violet/10 text-violet border-violet/30; }
+
+  /* Grid bg pattern */
   .grid-bg {
     background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-    background-size: 32px 32px;
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
   }
-  .dots-bg {
-    background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-    background-size: 18px 18px;
+
+  /* Noise overlay */
+  .noise::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    opacity: 0.4;
   }
-  .mask-fade-b {
-    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
-    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
-  }
-  .mask-fade-x {
-    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-  }
-  .scroll-hide::-webkit-scrollbar { display: none; }
-  .scroll-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+  /* Glow effects */
   .glow-violet {
-    box-shadow: 0 0 40px -10px rgba(124, 92, 255, 0.8);
+    box-shadow: 0 0 60px -10px rgba(124, 92, 255, 0.5);
   }
-  .text-balance {
-    text-wrap: balance;
+  .glow-teal {
+    box-shadow: 0 0 60px -10px rgba(0, 212, 170, 0.4);
+  }
+
+  /* Skip link */
+  .skip-link {
+    @apply absolute -top-full left-4 z-[200] rounded bg-violet px-4 py-2 text-white text-sm font-medium;
+  }
+  .skip-link:focus { @apply top-4; }
+
+  /* Planet labels (rendered via @react-three/drei Html) */
+  .planet-label {
+    background: rgba(5, 5, 10, 0.85);
+    border: 1px solid rgba(124, 92, 255, 0.3);
+    border-radius: 10px;
+    padding: 14px 18px;
+    backdrop-filter: blur(16px);
+    min-width: 200px;
+    max-width: 260px;
+    pointer-events: none;
+    transform: translateX(12px);
+  }
+  .planet-label-eyebrow {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #7C5CFF;
+    margin-bottom: 6px;
+  }
+  .planet-label-title {
+    font-family: var(--font-inter), sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    color: #F0F2FF;
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+  .planet-label-sub {
+    font-size: 12px;
+    color: #A8B0D0;
+    line-height: 1.5;
+  }
+  .planet-label-eta {
+    margin-top: 8px;
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    color: #00D4AA;
   }
 }
