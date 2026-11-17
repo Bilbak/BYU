@@ -6,6 +6,7 @@ import { stripeConfigured, stripePost } from "@/lib/stripe";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import type { ModuleKind } from "@/types/db";
+import { sendToAdmin, sendToUser } from "@/lib/email";
 
 type Result = { ok: true } | { ok: false; error: string };
 const KINDS: ModuleKind[] = ["site", "app", "landing", "shop", "dash", "ai", "brand", "api"];
@@ -64,13 +65,25 @@ export async function respondToMission(missionId: string, accept: boolean): Prom
   // RPC security definer : vérifie que la mission est bien à ce dev et que le module est libre.
   const { error } = await ctx.supabase.rpc("respond_mission", { p_mission_id: missionId, p_accept: accept });
   if (error) return { ok: false, error: error.message.includes("déjà attribué") ? "Trop tard : un autre dev a pris ce module." : error.message };
+  if (accept) {
+    const { data: mi } = await createSupabaseAdminClient().from("missions")
+      .select("module:modules!missions_module_id_fkey(code, title, project:projects!modules_project_id_fkey(id, title, client_id))")
+      .eq("id", missionId).maybeSingle();
+    const mod = mi?.module as unknown as { code: string; title: string; project: { id: string; title: string; client_id: string } } | null;
+    if (mod) sendToUser(mod.project.client_id, {
+      subject: `Un développeur a pris en charge « ${mod.title} »`,
+      title: "Votre projet avance.",
+      body: [`Le module ${mod.code} · ${mod.title} du projet « ${mod.project.title} » vient d'être attribué à un développeur vérifié.`],
+      cta: { label: "Suivre le projet", path: `/projets/${mod.project.id}` },
+    });
+  }
   revalidatePath("/dev");
   return { ok: true };
 }
 
 async function ownedModule(moduleId: string, devId: string) {
   const db = createSupabaseAdminClient();
-  const { data } = await db.from("modules").select("id, project_id, status, assigned_dev_id").eq("id", moduleId).maybeSingle();
+  const { data } = await db.from("modules").select("id, project_id, status, assigned_dev_id, code, title").eq("id", moduleId).maybeSingle();
   if (!data || data.assigned_dev_id !== devId) return { db, mod: null };
   return { db, mod: data };
 }
@@ -108,6 +121,16 @@ export async function deliverModule(moduleId: string, url: string, note: string)
     delivered_at: new Date().toISOString(),
   }).eq("id", moduleId);
   if (error) return { ok: false, error: error.message };
+  const { data: proj } = await db.from("projects").select("client_id, title").eq("id", mod.project_id).maybeSingle();
+  sendToUser(proj?.client_id, {
+    subject: `Module livré : ${mod.code} · ${mod.title}`,
+    title: "Une livraison vous attend.",
+    body: [
+      `Le module « ${mod.title} » du projet « ${proj?.title ?? ""} » a été livré.`,
+      "Vérifiez-le puis validez-le, ou demandez une révision si quelque chose ne va pas.",
+    ],
+    cta: { label: "Voir la livraison", path: `/projets/${mod.project_id}` },
+  });
   revalidatePath(`/dev/modules/${moduleId}`);
   revalidatePath(`/projets/${mod.project_id}`);
   revalidatePath("/dev");

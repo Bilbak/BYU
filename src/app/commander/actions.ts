@@ -6,6 +6,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { computeQuote, describeLine, RUSH, type OrderInput } from "@/lib/catalog";
 import { stripeConfigured, stripePost } from "@/lib/stripe";
+import { sendToAdmin, sendToUser } from "@/lib/email";
 
 type Result = { ok: false; error: string };
 
@@ -66,6 +67,21 @@ export async function createOrder(input: OrderInput): Promise<Result> {
       await admin.from("projects").delete().eq("id", project.id);
       return { ok: false, error: modErr.message };
     }
+  }
+
+  if (custom) {
+    sendToUser(user.id, {
+      subject: "Demande reçue — votre devis arrive",
+      title: `Merci, « ${title} » est entre nos mains.`,
+      body: ["Notre équipe étudie votre brief et vous envoie un devis détaillé sous 24 h ouvrées.", "Vous serez prévenu par email dès qu'il est prêt."],
+      cta: { label: "Suivre ma demande", path: `/projets/${project.id}` },
+    });
+    sendToAdmin({
+      subject: `[BYU] Nouvelle demande sur mesure : ${title}`,
+      title: `Nouvelle demande : ${title}`,
+      body: [brief.slice(0, 800)],
+      cta: { label: "Chiffrer le projet", path: `/admin/projets/${project.id}` },
+    });
   }
 
   revalidatePath("/compte");

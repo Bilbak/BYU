@@ -5,6 +5,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { MAX_REVISIONS } from "@/lib/catalog";
 import { releasePayout } from "@/lib/payouts";
+import { sendToUser } from "@/lib/email";
 
 type Result = { ok: true } | { ok: false; error: string };
 
@@ -27,6 +28,18 @@ export async function acceptModule(moduleId: string, rating: number | null, comm
   const { data: payout } = await createSupabaseAdminClient().from("payouts").select("id").eq("module_id", moduleId).eq("status", "pending").maybeSingle();
   if (payout) await releasePayout(payout.id).catch(() => null);
 
+  const { data: acc } = await createSupabaseAdminClient().from("modules")
+    .select("assigned_dev_id, code, title, price").eq("id", moduleId).maybeSingle();
+  sendToUser(acc?.assigned_dev_id, {
+    subject: `Module validé : ${acc?.code} · ${acc?.title}`,
+    title: "Bravo, le client a validé votre livraison ✓",
+    body: [
+      `Le module « ${acc?.title} » est validé${r ? ` avec la note ${r}/5` : ""}.`,
+      `Votre versement de ${acc?.price ?? 0} € est déclenché (ou en attente si vos versements ne sont pas encore activés).`,
+    ],
+    cta: { label: "Voir mes versements", path: "/dev/versements" },
+  });
+
   const { data: m } = await supabase.from("modules").select("project_id").eq("id", moduleId).maybeSingle();
   if (m) revalidatePath(`/projets/${m.project_id}`);
   revalidatePath("/dev");
@@ -42,8 +55,8 @@ export async function requestRevision(moduleId: string, reason: string): Promise
   if (note.length < 15) return { ok: false, error: "Décrivez précisément ce qui doit être corrigé (15 caractères min.)." };
 
   const { data: m } = await supabase.from("modules")
-    .select("id, project_id, status, revision_count, projects!inner(client_id)")
-    .eq("id", moduleId).maybeSingle<{ id: string; project_id: string; status: string; revision_count: number; projects: { client_id: string } }>();
+    .select("id, project_id, status, revision_count, assigned_dev_id, code, title, projects!inner(client_id)")
+    .eq("id", moduleId).maybeSingle<{ id: string; project_id: string; status: string; revision_count: number; assigned_dev_id: string | null; code: string; title: string; projects: { client_id: string } }>();
   if (!m || m.projects.client_id !== user.id) return { ok: false, error: "Module introuvable." };
   if (m.status !== "submitted") return { ok: false, error: "Ce module n'attend pas de validation." };
   if (m.revision_count >= MAX_REVISIONS) {
@@ -54,6 +67,12 @@ export async function requestRevision(moduleId: string, reason: string): Promise
     .update({ status: "revision", revision_note: note, revision_count: m.revision_count + 1 })
     .eq("id", m.id).eq("status", "submitted");
   if (error) return { ok: false, error: error.message };
+  sendToUser(m.assigned_dev_id, {
+    subject: `Révision demandée : ${m.code} · ${m.title}`,
+    title: "Le client demande une révision.",
+    body: [note, `Révision ${m.revision_count + 1}/${MAX_REVISIONS}.`],
+    cta: { label: "Voir le module", path: `/dev/modules/${m.id}` },
+  });
   revalidatePath(`/projets/${m.project_id}`);
   revalidatePath("/dev");
   return { ok: true };

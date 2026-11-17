@@ -5,6 +5,7 @@ import { assertAdmin } from "@/lib/admin";
 import { SERVICE_FEE_RATE } from "@/lib/catalog";
 import { releasePayout } from "@/lib/payouts";
 import type { ModuleKind, ProjectStatus, UserRole } from "@/types/db";
+import { sendToAdmin, sendToUser } from "@/lib/email";
 
 type Result = { ok: true } | { ok: false; error: string };
 const DENIED: Result = { ok: false, error: "Accès refusé." };
@@ -52,7 +53,7 @@ export async function saveQuote(projectId: string, modules: QuoteModuleInput[], 
     });
   }
 
-  const { data: project } = await db.from("projects").select("id, status, options").eq("id", projectId).maybeSingle();
+  const { data: project } = await db.from("projects").select("id, status, options, client_id, title").eq("id", projectId).maybeSingle();
   if (!project) return { ok: false, error: "Projet introuvable." };
   if (!["draft", "quoting", "quoted"].includes(project.status)) {
     return { ok: false, error: "Projet déjà payé : le devis ne peut plus être modifié." };
@@ -76,6 +77,16 @@ export async function saveQuote(projectId: string, modules: QuoteModuleInput[], 
     options: { ...(project.options ?? {}), admin_note: note.trim().slice(0, 2000) || undefined },
   }).eq("id", projectId);
   if (error) return { ok: false, error: error.message };
+
+  sendToUser(project.client_id, {
+    subject: `Votre devis BYU est prêt — ${project.title}`,
+    title: "Votre devis est prêt.",
+    body: [
+      `Projet « ${project.title} » : ${clean.length} module(s), ${subtotal + fee} € TTC, livraison en ${Math.max(...clean.map((m) => m.duration_days))} jours.`,
+      "Prix fixe. Le paiement est conservé en escrow et n'est versé aux développeurs qu'à votre validation.",
+    ],
+    cta: { label: "Voir le devis et payer", path: `/projets/${projectId}` },
+  });
 
   revalidatePath(`/admin/projets/${projectId}`);
   revalidatePath(`/projets/${projectId}`);
@@ -124,6 +135,12 @@ export async function setDevVerified(profileId: string, verified: boolean): Prom
 
   // Un dev fraîchement vérifié reçoit aussi les modules payés encore sans preneur.
   if (verified) {
+    sendToUser(profileId, {
+      subject: "Votre profil BYU est vérifié 🎉",
+      title: "Bienvenue dans le réseau BYU.",
+      body: ["Votre profil a été validé : vous recevrez désormais les missions correspondant à vos spécialités.", "Pensez à activer vos versements pour être payé automatiquement."],
+      cta: { label: "Voir mes missions", path: "/dev" },
+    });
     const { data: dev } = await ctx.db.from("dev_profiles").select("kinds, accepts_missions").eq("profile_id", profileId).maybeSingle();
     if (dev?.accepts_missions && dev.kinds?.length) {
       const { data: open } = await ctx.db.from("modules").select("id").eq("status", "offered").in("kind", dev.kinds);
