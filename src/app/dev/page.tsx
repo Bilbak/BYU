@@ -67,6 +67,7 @@ export default async function DevDashboardPage({ searchParams }: { searchParams:
           </div>
           <div className="flex items-center gap-2">
             <Link href="/dev/profil" className="btn-outline text-[13px] py-2 px-4">Mon profil</Link>
+            <Link href="/dev/versements" className="btn-outline text-[13px] py-2 px-4">Versements</Link>
             <form action="/auth/deconnexion" method="post">
               <button type="submit" className="btn-ghost text-[13px] py-2 px-4">Déconnexion</button>
             </form>
@@ -81,6 +82,10 @@ export default async function DevDashboardPage({ searchParams }: { searchParams:
         )}
         {verified && !dev.accepts_missions && (
           <Notice tone="amber">Vous êtes marqué indisponible : vous ne recevez pas de nouvelles missions. <Link href="/dev/profil" className="underline">Modifier</Link></Notice>
+        )}
+
+        {sum("pending") > 0 && !dev.stripe_account_id && (
+          <Notice tone="amber">Vous avez {formatEUR(sum("pending"))} en attente. <Link href="/dev/versements" className="underline">Activez vos versements</Link> pour les recevoir.</Notice>
         )}
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-10">

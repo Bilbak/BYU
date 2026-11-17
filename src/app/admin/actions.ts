@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { assertAdmin } from "@/lib/admin";
 import { SERVICE_FEE_RATE } from "@/lib/catalog";
+import { releasePayout } from "@/lib/payouts";
 import type { ModuleKind, ProjectStatus, UserRole } from "@/types/db";
 
 type Result = { ok: true } | { ok: false; error: string };
@@ -152,4 +153,13 @@ export async function setUserRole(profileId: string, role: UserRole): Promise<Re
   if (role === "dev") await ctx.db.from("dev_profiles").upsert({ profile_id: profileId }, { onConflict: "profile_id", ignoreDuplicates: true });
   revalidatePath("/admin/utilisateurs");
   return { ok: true };
+}
+
+/** Relance manuelle d'un versement dev (après échec ou onboarding tardif). */
+export async function retryPayout(payoutId: string): Promise<Result> {
+  const ctx = await assertAdmin();
+  if (!ctx) return DENIED;
+  const r = await releasePayout(payoutId);
+  revalidatePath("/admin/versements");
+  return r.ok ? { ok: true } : { ok: false, error: r.error };
 }

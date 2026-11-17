@@ -1,6 +1,8 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { stripeConfigured, stripePost } from "@/lib/stripe";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import type { ModuleKind } from "@/types/db";
@@ -110,4 +112,60 @@ export async function deliverModule(moduleId: string, url: string, note: string)
   revalidatePath(`/projets/${mod.project_id}`);
   revalidatePath("/dev");
   return { ok: true };
+}
+
+/**
+ * Onboarding Stripe Connect Express : crée le compte du dev si besoin,
+ * puis redirige vers le formulaire hébergé par Stripe (KYC + IBAN).
+ */
+export async function startConnectOnboarding(): Promise<Result> {
+  const ctx = await currentDev();
+  if (!ctx) return { ok: false, error: "Réservé aux développeurs." };
+  if (!stripeConfigured()) return { ok: false, error: "Versements pas encore activés sur la plateforme (STRIPE_SECRET_KEY manquante)." };
+
+  const db = createSupabaseAdminClient();
+  const { data: dev } = await db.from("dev_profiles").select("stripe_account_id").eq("profile_id", ctx.user.id).maybeSingle();
+  let accountId = dev?.stripe_account_id ?? null;
+
+  let url: string;
+  try {
+    if (!accountId) {
+      const acc = await stripePost<{ id: string }>("accounts", {
+        type: "express",
+        country: "FR",
+        email: ctx.user.email,
+        capabilities: { transfers: { requested: true } },
+        business_type: "individual",
+        metadata: { byu_profile_id: ctx.user.id },
+      }, `connect_${ctx.user.id}`);
+      accountId = acc.id;
+      await db.from("dev_profiles").update({ stripe_account_id: accountId }).eq("profile_id", ctx.user.id);
+    }
+    const site = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3100";
+    const link = await stripePost<{ url: string }>("account_links", {
+      account: accountId,
+      type: "account_onboarding",
+      refresh_url: `${site}/dev/versements?refresh=1`,
+      return_url: `${site}/dev/versements?retour=1`,
+    });
+    url = link.url;
+  } catch (e) {
+    return { ok: false, error: (e as Error).message };
+  }
+  redirect(url);
+}
+
+/** Lien vers le tableau de bord Stripe Express du dev (IBAN, historique). */
+export async function openStripeDashboard(): Promise<Result> {
+  const ctx = await currentDev();
+  if (!ctx) return { ok: false, error: "Réservé aux développeurs." };
+  const { data: dev } = await createSupabaseAdminClient().from("dev_profiles").select("stripe_account_id").eq("profile_id", ctx.user.id).maybeSingle();
+  if (!dev?.stripe_account_id) return { ok: false, error: "Aucun compte de versement." };
+  let url: string;
+  try {
+    url = (await stripePost<{ url: string }>(`accounts/${dev.stripe_account_id}/login_links`, {})).url;
+  } catch (e) {
+    return { ok: false, error: (e as Error).message };
+  }
+  redirect(url);
 }

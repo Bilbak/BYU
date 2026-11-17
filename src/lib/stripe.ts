@@ -19,14 +19,25 @@ function encode(obj: Record<string, unknown>, prefix = ""): string[] {
   return out;
 }
 
-export async function stripePost<T>(path: string, body: Record<string, unknown>): Promise<T> {
+export async function stripePost<T>(path: string, body: Record<string, unknown>, idempotencyKey?: string): Promise<T> {
   const res = await fetch(`https://api.stripe.com/v1/${path}`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}`,
       "Content-Type": "application/x-www-form-urlencoded",
+      ...(idempotencyKey && { "Idempotency-Key": idempotencyKey }),
     },
     body: encode(body).join("&"),
+    cache: "no-store",
+  });
+  const json = await res.json();
+  if (!res.ok) throw new Error(json?.error?.message ?? `Stripe ${res.status}`);
+  return json as T;
+}
+
+export async function stripeGet<T>(path: string): Promise<T> {
+  const res = await fetch(`https://api.stripe.com/v1/${path}`, {
+    headers: { Authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}` },
     cache: "no-store",
   });
   const json = await res.json();

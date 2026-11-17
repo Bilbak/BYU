@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { MAX_REVISIONS } from "@/lib/catalog";
+import { releasePayout } from "@/lib/payouts";
 
 type Result = { ok: true } | { ok: false; error: string };
 
@@ -20,6 +21,12 @@ export async function acceptModule(moduleId: string, rating: number | null, comm
     p_comment: String(comment ?? "").slice(0, 1000),
   });
   if (error) return { ok: false, error: error.message };
+
+  // Versement immédiat au dev si son compte Stripe Connect est actif ;
+  // sinon le payout reste « en attente » et partira à la fin de son onboarding.
+  const { data: payout } = await createSupabaseAdminClient().from("payouts").select("id").eq("module_id", moduleId).eq("status", "pending").maybeSingle();
+  if (payout) await releasePayout(payout.id).catch(() => null);
+
   const { data: m } = await supabase.from("modules").select("project_id").eq("id", moduleId).maybeSingle();
   if (m) revalidatePath(`/projets/${m.project_id}`);
   revalidatePath("/dev");

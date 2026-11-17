@@ -210,10 +210,12 @@ create policy profiles_update on profiles for update using (auth.uid() = id)
   with check (auth.uid() = id and role = my_role());  -- interdit de s'auto-promouvoir admin
 
 drop policy if exists dev_profiles_read on dev_profiles;
-create policy dev_profiles_read on dev_profiles for select using (true);
+create policy dev_profiles_read on dev_profiles for select using (auth.uid() = profile_id or is_admin());
+-- L'annuaire public /developpeurs lit des colonnes choisies via le serveur.
+-- Pas de policy UPDATE : verified_at, rating, jobs_done et stripe_account_id
+-- ne doivent jamais être modifiables par le dev lui-même. Les écritures passent
+-- par les server actions Next.js (service role).
 drop policy if exists dev_profiles_update on dev_profiles;
-create policy dev_profiles_update on dev_profiles for update using (auth.uid() = profile_id)
-  with check (auth.uid() = profile_id);
 
 drop policy if exists projects_read on projects;
 create policy projects_read on projects for select using (
