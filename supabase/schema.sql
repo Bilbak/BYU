@@ -150,6 +150,17 @@ create table if not exists reviews (
   created_at timestamptz not null default now()
 );
 
+create table if not exists contact_messages (
+  id         uuid primary key default gen_random_uuid(),
+  name       text not null,
+  email      text not null,
+  topic      text not null default 'autre',
+  message    text not null,
+  user_id    uuid references profiles(id) on delete set null,
+  handled_at timestamptz,
+  created_at timestamptz not null default now()
+);
+
 -- ---------- updated_at ----------------------------------------------
 create or replace function touch_updated_at() returns trigger language plpgsql as $$
 begin new.updated_at = now(); return new; end $$;
@@ -202,6 +213,7 @@ alter table missions     enable row level security;
 alter table payments     enable row level security;
 alter table payouts      enable row level security;
 alter table reviews      enable row level security;
+alter table contact_messages enable row level security;  -- aucune policy : accès serveur uniquement
 
 drop policy if exists profiles_read on profiles;
 create policy profiles_read on profiles for select using (auth.uid() = id or role = 'dev' or is_admin());

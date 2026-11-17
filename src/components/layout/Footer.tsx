@@ -10,13 +10,14 @@ const LINKS = {
   ],
   Communauté: [
     { href: "/developpeurs",  label: "Les développeurs" },
-    { href: "/dev/onboarding",label: "Devenir dev BYU" },
-    { href: "/about",         label: "À propos" },
+    { href: "/inscription?role=dev", label: "Devenir dev BYU" },
+    { href: "/a-propos",      label: "À propos" },
     { href: "/contact",       label: "Contact" },
   ],
   Légal: [
-    { href: "/legal",  label: "CGU & Confidentialité" },
-    { href: "/status", label: "Status" },
+    { href: "/legal#mentions", label: "Mentions légales" },
+    { href: "/legal#cgu",      label: "CGU / CGV" },
+    { href: "/legal#confidentialite", label: "Confidentialité" },
   ],
 };
 

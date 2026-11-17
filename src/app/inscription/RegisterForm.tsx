@@ -4,12 +4,12 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
-export default function RegisterForm({ redirectTo }: { redirectTo?: string }) {
+export default function RegisterForm({ redirectTo, initialRole = "client" }: { redirectTo?: string; initialRole?: "client" | "dev" }) {
   const router = useRouter();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [role, setRole] = useState<"client" | "dev">("client");
+  const [role, setRole] = useState<"client" | "dev">(initialRole);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 

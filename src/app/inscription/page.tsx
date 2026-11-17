@@ -4,8 +4,8 @@ import Link from "next/link";
 
 export const metadata: Metadata = { title: "Inscription" };
 
-export default async function InscriptionPage({ searchParams }: { searchParams: Promise<{ redirect?: string }> }) {
-  const { redirect } = await searchParams;
+export default async function InscriptionPage({ searchParams }: { searchParams: Promise<{ redirect?: string; role?: string }> }) {
+  const { redirect, role } = await searchParams;
   const redirectTo = redirect?.startsWith("/") && !redirect.startsWith("//") ? redirect : undefined;
   return (
     <section className="min-h-screen flex items-center justify-center px-4 py-24">
@@ -26,7 +26,7 @@ export default async function InscriptionPage({ searchParams }: { searchParams: 
             <Link href={redirectTo ? `/connexion?redirect=${encodeURIComponent(redirectTo)}` : "/connexion"} className="text-violet hover:underline">Se connecter</Link>
           </p>
         </div>
-        <RegisterForm redirectTo={redirectTo} />
+        <RegisterForm redirectTo={redirectTo} initialRole={role === "dev" ? "dev" : "client"} />
       </div>
     </section>
   );
