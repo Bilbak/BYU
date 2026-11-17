@@ -43,6 +43,7 @@ create table if not exists profiles (
 create table if not exists dev_profiles (
   profile_id        uuid primary key references profiles(id) on delete cascade,
   bio               text,
+  portfolio_url     text,
   stack             text[] not null default '{}',
   kinds             module_kind[] not null default '{}',
   hourly_rate       numeric,
@@ -95,12 +96,16 @@ create table if not exists modules (
   accepted_at     timestamptz,
   delivery_url    text,
   delivery_note   text,
+  revision_note   text,             -- dernière demande de révision du client
   revision_count  int not null default 0,
   created_at      timestamptz not null default now(),
   updated_at      timestamptz not null default now()
 );
 create index if not exists modules_project_idx on modules(project_id, order_index);
 create index if not exists modules_dev_idx on modules(assigned_dev_id);
+
+alter table if exists modules add column if not exists revision_note text;
+alter table if exists dev_profiles add column if not exists portfolio_url text;
 
 create table if not exists missions (
   id         uuid primary key default gen_random_uuid(),
@@ -293,6 +298,41 @@ begin
 end $$;
 
 grant execute on function respond_mission(uuid, boolean) to authenticated;
+
+-- ---------- Validation d'un module par le client -----------------------
+-- Atomique : module accepté, versement dev en attente, avis, note moyenne,
+-- compteur de missions, et projet « livré » quand tout est validé.
+create or replace function accept_module(p_module_id uuid, p_rating int, p_comment text)
+returns void language plpgsql security definer set search_path = public as $$
+declare m record;
+begin
+  select mo.*, p.client_id into m from modules mo join projects p on p.id = mo.project_id
+   where mo.id = p_module_id for update of mo;
+  if m.id is null or m.client_id <> auth.uid() then raise exception 'module introuvable'; end if;
+  if m.status <> 'submitted' then raise exception 'ce module n''attend pas de validation'; end if;
+  if p_rating is not null and (p_rating < 1 or p_rating > 5) then raise exception 'note invalide'; end if;
+
+  update modules set status = 'accepted', accepted_at = now() where id = m.id;
+
+  if m.assigned_dev_id is not null then
+    insert into payouts (module_id, dev_id, amount) values (m.id, m.assigned_dev_id, coalesce(m.price, 0));
+    if p_rating is not null then
+      insert into reviews (module_id, client_id, dev_id, rating, comment)
+      values (m.id, auth.uid(), m.assigned_dev_id, p_rating, nullif(trim(p_comment), ''))
+      on conflict (module_id) do nothing;
+    end if;
+    update dev_profiles d set
+      jobs_done = d.jobs_done + 1,
+      rating = coalesce((select round(avg(r.rating)::numeric, 2) from reviews r where r.dev_id = d.profile_id), d.rating)
+    where d.profile_id = m.assigned_dev_id;
+  end if;
+
+  if not exists (select 1 from modules where project_id = m.project_id and status not in ('accepted','cancelled')) then
+    update projects set status = 'delivered', delivered_at = now() where id = m.project_id;
+  end if;
+end $$;
+
+grant execute on function accept_module(uuid, int, text) to authenticated;
 
 -- ---------- Premier admin ----------------------------------------------
 -- Après t'être inscrit sur le site, exécute (en remplaçant l'e-mail) :

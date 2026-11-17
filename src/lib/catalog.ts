@@ -213,3 +213,6 @@ export function describeLine(l: QuoteLine) {
   if (l.addons.length) parts.push(`Options : ${l.addons.map((a) => a.label).join(", ")}`);
   return parts.join(" · ");
 }
+
+/** Nombre de révisions incluses par module avant arbitrage BYU. */
+export const MAX_REVISIONS = 3;

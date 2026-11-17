@@ -32,6 +32,7 @@ export interface Profile {
 export interface DevProfile {
   profile_id: string;
   bio: string | null;
+  portfolio_url: string | null;
   stack: string[];
   kinds: ModuleKind[];
   hourly_rate: number | null;
@@ -85,6 +86,9 @@ export interface Module {
   assigned_at: string | null;
   delivered_at: string | null;
   accepted_at: string | null;
+  delivery_url: string | null;
+  delivery_note: string | null;
+  revision_note: string | null;
   revision_count: number;
   created_at: string;
   updated_at: string;

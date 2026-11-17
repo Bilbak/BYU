@@ -1,0 +1,53 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { MAX_REVISIONS } from "@/lib/catalog";
+
+type Result = { ok: true } | { ok: false; error: string };
+
+/** Le client valide un module livré (+ note facultative du dev). */
+export async function acceptModule(moduleId: string, rating: number | null, comment: string): Promise<Result> {
+  const supabase = await createSupabaseServerClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return { ok: false, error: "Session expirée." };
+  const r = rating == null ? null : Math.round(Number(rating));
+  // RPC security definer : vérifie propriétaire + statut, crée le versement et l'avis atomiquement.
+  const { error } = await supabase.rpc("accept_module", {
+    p_module_id: moduleId,
+    p_rating: r,
+    p_comment: String(comment ?? "").slice(0, 1000),
+  });
+  if (error) return { ok: false, error: error.message };
+  const { data: m } = await supabase.from("modules").select("project_id").eq("id", moduleId).maybeSingle();
+  if (m) revalidatePath(`/projets/${m.project_id}`);
+  revalidatePath("/dev");
+  return { ok: true };
+}
+
+/** Le client demande une révision avec un motif précis. */
+export async function requestRevision(moduleId: string, reason: string): Promise<Result> {
+  const supabase = await createSupabaseServerClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return { ok: false, error: "Session expirée." };
+  const note = String(reason ?? "").trim().slice(0, 3000);
+  if (note.length < 15) return { ok: false, error: "Décrivez précisément ce qui doit être corrigé (15 caractères min.)." };
+
+  const { data: m } = await supabase.from("modules")
+    .select("id, project_id, status, revision_count, projects!inner(client_id)")
+    .eq("id", moduleId).maybeSingle<{ id: string; project_id: string; status: string; revision_count: number; projects: { client_id: string } }>();
+  if (!m || m.projects.client_id !== user.id) return { ok: false, error: "Module introuvable." };
+  if (m.status !== "submitted") return { ok: false, error: "Ce module n'attend pas de validation." };
+  if (m.revision_count >= MAX_REVISIONS) {
+    return { ok: false, error: `Limite de ${MAX_REVISIONS} révisions atteinte — contactez le support pour un arbitrage.` };
+  }
+
+  const { error } = await createSupabaseAdminClient().from("modules")
+    .update({ status: "revision", revision_note: note, revision_count: m.revision_count + 1 })
+    .eq("id", m.id).eq("status", "submitted");
+  if (error) return { ok: false, error: error.message };
+  revalidatePath(`/projets/${m.project_id}`);
+  revalidatePath("/dev");
+  return { ok: true };
+}

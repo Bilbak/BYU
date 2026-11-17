@@ -120,6 +120,21 @@ export async function setDevVerified(profileId: string, verified: boolean): Prom
     .update({ verified_at: verified ? new Date().toISOString() : null })
     .eq("profile_id", profileId);
   if (error) return { ok: false, error: error.message };
+
+  // Un dev fraîchement vérifié reçoit aussi les modules payés encore sans preneur.
+  if (verified) {
+    const { data: dev } = await ctx.db.from("dev_profiles").select("kinds, accepts_missions").eq("profile_id", profileId).maybeSingle();
+    if (dev?.accepts_missions && dev.kinds?.length) {
+      const { data: open } = await ctx.db.from("modules").select("id").eq("status", "offered").in("kind", dev.kinds);
+      if (open?.length) {
+        await ctx.db.from("missions").upsert(
+          open.map((m) => ({ module_id: m.id, dev_id: profileId })),
+          { onConflict: "module_id,dev_id", ignoreDuplicates: true },
+        );
+      }
+    }
+  }
+
   revalidatePath("/admin/utilisateurs");
   revalidatePath("/admin");
   return { ok: true };

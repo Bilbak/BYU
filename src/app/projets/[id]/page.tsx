@@ -6,6 +6,8 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { Module, ModuleStatus, Project, ProjectStatus } from "@/types/db";
 import { KIND_LABELS, formatDateFR, formatEUR } from "@/lib/constants";
 import { CancelButton, PayButton } from "./ProjectActions";
+import ReviewDelivery from "./ReviewDelivery";
+import { MAX_REVISIONS } from "@/lib/catalog";
 
 export const metadata: Metadata = { title: "Mon projet" };
 
@@ -116,6 +118,18 @@ export default async function ProjectPage({
                           </span>
                         </div>
                         {m.description && <p className="text-[13px] text-fg-3 mt-1">{m.description}</p>}
+                        {isOwner && m.status === "submitted" && (
+                          <ReviewDelivery moduleId={m.id} url={m.delivery_url} note={m.delivery_note}
+                            revisionsLeft={Math.max(0, MAX_REVISIONS - m.revision_count)} />
+                        )}
+                        {m.status === "revision" && m.revision_note && (
+                          <p className="mt-3 text-[12px] text-fg-3 border-l-2 border-rose/50 pl-3">
+                            <span className="text-rose font-mono">révision demandée :</span> {m.revision_note}
+                          </p>
+                        )}
+                        {m.status === "accepted" && m.delivery_url && (
+                          <a href={m.delivery_url} target="_blank" rel="noreferrer" className="mt-2 inline-block font-mono text-[12px] text-teal hover:underline break-all">livrable ↗</a>
+                        )}
                       </div>
                       <div className="text-right font-mono text-[12px] shrink-0">
                         {m.price != null && <div className="text-fg">{formatEUR(Number(m.price))}</div>}
