@@ -127,6 +127,13 @@ export default async function ProjectPage({
               )}
             </div>
 
+            {typeof project.options?.admin_note === "string" && project.options.admin_note && (
+              <div>
+                <h2 className="font-display font-bold text-[20px] text-fg mb-4">Note de l'équipe BYU</h2>
+                <div className="card p-6 text-[14px] text-fg-2 whitespace-pre-line leading-relaxed border-violet/30">{project.options.admin_note}</div>
+              </div>
+            )}
+
             {project.brief && (
               <div>
                 <h2 className="font-display font-bold text-[20px] text-fg mb-4">Brief</h2>

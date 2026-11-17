@@ -63,6 +63,9 @@ export default async function ComptePage({
             <form action="/auth/deconnexion" method="post">
               <button type="submit" className="btn-outline text-[13px] py-2 px-4">Déconnexion</button>
             </form>
+            {profile?.role === "admin" && (
+              <Link href="/admin" className="btn-outline text-[13px] py-2 px-4">Back-office</Link>
+            )}
             <Link href="/commander" className="btn-primary text-[13px] py-2 px-4">
               + Nouveau projet
             </Link>
