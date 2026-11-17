@@ -57,6 +57,11 @@ export interface Project {
   total_price: number | null;
   service_fee: number | null;
   currency: string;
+  is_custom: boolean;
+  rush: boolean;
+  eta_days: number | null;
+  options: Record<string, unknown>;
+  stripe_session_id: string | null;
   delivery_date: string | null;
   started_at: string | null;
   delivered_at: string | null;

@@ -63,7 +63,7 @@ export default async function ComptePage({
             <form action="/auth/deconnexion" method="post">
               <button type="submit" className="btn-outline text-[13px] py-2 px-4">Déconnexion</button>
             </form>
-            <Link href="/nouveau-projet" className="btn-primary text-[13px] py-2 px-4">
+            <Link href="/commander" className="btn-primary text-[13px] py-2 px-4">
               + Nouveau projet
             </Link>
           </div>
@@ -82,7 +82,7 @@ export default async function ComptePage({
               <div className="h-16 w-16 mx-auto rounded-byu border border-border bg-elevated flex items-center justify-center text-3xl mb-5">📦</div>
               <p className="text-fg text-[18px] font-display font-bold">Aucun projet pour l'instant.</p>
               <p className="text-fg-3 mt-2 text-[14px]">Créez votre premier brief — laissez l'IA décomposer.</p>
-              <Link href="/nouveau-projet" className="btn-primary mt-8 inline-flex">Lancer mon premier projet →</Link>
+              <Link href="/commander" className="btn-primary mt-8 inline-flex">Lancer mon premier projet →</Link>
             </div>
           </div>
         ) : (

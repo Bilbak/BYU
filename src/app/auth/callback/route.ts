@@ -4,7 +4,8 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");
-  const next = searchParams.get("next") ?? "/compte";
+  const raw = searchParams.get("next") ?? "";
+  const next = raw.startsWith("/") && !raw.startsWith("//") ? raw : "/compte";
 
   if (code) {
     const supabase = await createSupabaseServerClient();

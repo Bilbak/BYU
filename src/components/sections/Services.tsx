@@ -52,7 +52,7 @@ export default function Services() {
           {SERVICES.map((s) => (
             <Link
               key={s.kind}
-              href={`/nouveau-projet?kind=${s.kind}`}
+              href={`/commander?service=${s.kind}`}
               className="service-card group card card-hover p-6 flex flex-col gap-4 relative overflow-hidden"
             >
               {/* Accent glow on hover */}

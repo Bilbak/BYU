@@ -4,7 +4,9 @@ import Link from "next/link";
 
 export const metadata: Metadata = { title: "Inscription" };
 
-export default function InscriptionPage() {
+export default async function InscriptionPage({ searchParams }: { searchParams: Promise<{ redirect?: string }> }) {
+  const { redirect } = await searchParams;
+  const redirectTo = redirect?.startsWith("/") && !redirect.startsWith("//") ? redirect : undefined;
   return (
     <section className="min-h-screen flex items-center justify-center px-4 py-24">
       <div className="absolute inset-0 grid-bg opacity-10 pointer-events-none" />
@@ -21,10 +23,10 @@ export default function InscriptionPage() {
           <h1 className="font-display font-black text-[32px] text-fg tracking-[-0.02em]">Créer un compte</h1>
           <p className="mt-2 text-[14px] text-fg-3">
             Déjà inscrit ?{" "}
-            <Link href="/connexion" className="text-violet hover:underline">Se connecter</Link>
+            <Link href={redirectTo ? `/connexion?redirect=${encodeURIComponent(redirectTo)}` : "/connexion"} className="text-violet hover:underline">Se connecter</Link>
           </p>
         </div>
-        <RegisterForm />
+        <RegisterForm redirectTo={redirectTo} />
       </div>
     </section>
   );

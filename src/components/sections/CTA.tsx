@@ -39,7 +39,7 @@ export default function CTA() {
             Livraison garantie en jours.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link href="/nouveau-projet" className="btn-primary text-[15px] px-8 py-4 w-full sm:w-auto">
+            <Link href="/commander" className="btn-primary text-[15px] px-8 py-4 w-full sm:w-auto">
               Démarrer gratuitement →
             </Link>
             <Link href="/developpeurs" className="btn-outline text-[15px] px-8 py-4 w-full sm:w-auto">

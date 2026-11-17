@@ -10,7 +10,7 @@ const NAV = [
   { href: "/services",             label: "Services" },
   { href: "/comment-ca-marche",    label: "Comment ça marche" },
   { href: "/developpeurs",         label: "Développeurs" },
-  { href: "/tarifs",               label: "Tarifs" },
+  { href: "/commander",            label: "Tarifs" },
 ];
 
 export default function Header() {
@@ -81,8 +81,8 @@ export default function Header() {
               <Link href="/connexion" className="hidden sm:block text-[13.5px] text-fg-3 hover:text-fg transition-colors font-medium">
                 Connexion
               </Link>
-              <Link href="/nouveau-projet" className="btn-primary text-[13px] py-2 px-4">
-                Démarrer →
+              <Link href="/commander" className="btn-primary text-[13px] py-2 px-4">
+                Commander →
               </Link>
             </>
           )}
@@ -115,7 +115,7 @@ export default function Header() {
             ) : (
               <>
                 <Link href="/connexion" className="btn-outline text-[14px] justify-center" onClick={() => setMenuOpen(false)}>Connexion</Link>
-                <Link href="/nouveau-projet" className="btn-primary text-[14px] justify-center" onClick={() => setMenuOpen(false)}>Démarrer →</Link>
+                <Link href="/commander" className="btn-primary text-[14px] justify-center" onClick={() => setMenuOpen(false)}>Commander →</Link>
               </>
             )}
           </div>

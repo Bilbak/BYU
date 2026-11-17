@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
-export default function RegisterForm() {
+export default function RegisterForm({ redirectTo }: { redirectTo?: string }) {
   const router = useRouter();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -22,11 +22,11 @@ export default function RegisterForm() {
       email, password,
       options: {
         data: { display_name: name.trim(), role },
-        emailRedirectTo: `${window.location.origin}/auth/callback`,
+        emailRedirectTo: `${window.location.origin}/auth/callback${redirectTo ? `?next=${encodeURIComponent(redirectTo)}` : ""}`,
       },
     });
     if (error) { setError(error.message); setLoading(false); return; }
-    router.push("/compte?welcome=1");
+    router.push(redirectTo ?? "/compte?welcome=1");
     router.refresh();
   }
 

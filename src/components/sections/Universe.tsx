@@ -96,7 +96,7 @@ export default function Universe() {
                   Un brief, une IA qui décompose, des développeurs qui exécutent.
                 </p>
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pointer-events-auto">
-                  <Link href="/nouveau-projet" className="btn-primary text-[15px] px-8 py-3.5">
+                  <Link href="/commander" className="btn-primary text-[15px] px-8 py-3.5">
                     Décrire mon projet →
                   </Link>
                   <span className="font-mono text-[12px] text-fg-4">
@@ -126,7 +126,7 @@ export default function Universe() {
                 <p className="mt-2 font-mono text-[11px] text-fg-4">{planet.sub}</p>
                 {activePlanet > 0 && (
                   <Link
-                    href={`/nouveau-projet?kind=${planet.id}`}
+                    href={`/commander?service=${planet.id}`}
                     className="btn-primary mt-5 inline-flex text-[14px] pointer-events-auto"
                   >
                     Commander ce service →
@@ -316,7 +316,7 @@ export default function Universe() {
               {/* CTA */}
               <div className="flex gap-3">
                 <Link
-                  href={`/nouveau-projet?kind=${mp.id}`}
+                  href={`/commander?service=${mp.id}`}
                   className="flex-1 text-center py-3.5 px-6 rounded-xl font-mono font-bold text-[13px] text-white transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
                   style={{
                     background: `linear-gradient(135deg, ${mp.color}, ${mp.emissive})`,

@@ -68,7 +68,7 @@ export default function Hero() {
 
           {/* CTAs */}
           <div className="hero-cta mt-8 flex flex-wrap items-center gap-4">
-            <Link href="/nouveau-projet" className="btn-primary text-[15px] px-7 py-3.5">
+            <Link href="/commander" className="btn-primary text-[15px] px-7 py-3.5">
               Décrire mon projet →
             </Link>
             <Link href="/comment-ca-marche" className="btn-ghost text-[15px]">

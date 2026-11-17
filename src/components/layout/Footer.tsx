@@ -5,7 +5,7 @@ const LINKS = {
   Produit: [
     { href: "/services",          label: "Services" },
     { href: "/comment-ca-marche", label: "Comment ça marche" },
-    { href: "/tarifs",            label: "Tarifs" },
+    { href: "/commander",         label: "Tarifs & commande" },
     { href: "/faq",               label: "FAQ" },
   ],
   Communauté: [
